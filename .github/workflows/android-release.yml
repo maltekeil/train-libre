@@ -44,7 +44,7 @@ jobs:
         run: |
           flutter analyze --no-pub --no-fatal-infos
           flutter test --no-pub --reporter expanded \
-            test/energy_unit_test.dart test/ai_validation_localization_test.dart \
+            test/energy_unit_test.dart test/l10n/app_localization_delegates_test.dart test/ai_validation_localization_test.dart \
             test/features/home_widgets/build_home_widget_snapshot_test.dart \
             test/features/nutrition_recommendation/presentation/nutrition_recommendation_card_test.dart
       - name: Build unsigned ARM64 APK
