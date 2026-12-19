@@ -1,5 +1,7 @@
 // lib/features/analytics/presentation/macro_statistics_screen.dart
 
+import '../../../util/energy_display.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -417,16 +419,17 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
     required Color fatColor,
     required Color carbsColor,
   }) {
-    final showAverage =
-        summary.trackedDays > 0 || summary.incompleteDays == 0;
+    final showAverage = summary.trackedDays > 0 || summary.incompleteDays == 0;
 
     // When a day is hovered/selected via press-and-hold, show its exact values.
     // Otherwise fall back to the period averages.
     final bool showDay = selected != null;
 
     final calText = showDay
-        ? '${selected.calories}'
-        : (showAverage ? '${summary.avgCalories}' : '--');
+        ? context.energyUnit.rounded(selected.calories).toString()
+        : (showAverage
+              ? context.energyUnit.rounded(summary.avgCalories).toString()
+              : '--');
     final protText = showDay
         ? '${selected.proteinGrams.toStringAsFixed(0)} g'
         : (showAverage ? '${summary.avgProtein.toStringAsFixed(0)} g' : '--');
@@ -440,7 +443,9 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     // Sub-label distinguishes "avg" mode from "selected day" mode
-    final calLabel = showDay ? l10n.calories : 'Ø ${l10n.calories}';
+    final calLabel = showDay
+        ? context.energyUnit.title(l10n)
+        : 'Ø ${context.energyUnit.title(l10n)}';
     final protLabel = showDay ? l10n.protein : 'Ø ${l10n.protein}';
     final fatLabel = showDay ? l10n.fat : 'Ø ${l10n.fat}';
     final carbsLabel = showDay
@@ -456,7 +461,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
               context,
               label: calLabel,
               value: calText,
-              unit: 'kcal',
+              unit: context.energyUnit.symbol,
               color: calColor,
             ),
           ),
@@ -515,11 +520,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
           fontWeight: FontWeight.bold,
           color: color,
         ) ??
-        TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-          color: color,
-        );
+        TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: color);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -567,11 +568,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
                   textBaseline: TextBaseline.alphabetic,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      value,
-                      maxLines: 1,
-                      style: valueStyle,
-                    ),
+                    Text(value, maxLines: 1, style: valueStyle),
                     if (unit != null) ...[
                       const SizedBox(width: 2),
                       Text(
@@ -603,8 +600,9 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
     required Color carbsColor,
   }) {
     final l10n = AppLocalizations.of(context)!;
-    final hasTarget =
-        summary.dailyIntakes.any((d) => (d.targetCalories ?? 0) > 0);
+    final hasTarget = summary.dailyIntakes.any(
+      (d) => (d.targetCalories ?? 0) > 0,
+    );
     final calColor =
         Theme.of(context).extension<MacroColors>()?.calories ?? Colors.orange;
     return Wrap(

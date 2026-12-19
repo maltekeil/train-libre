@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../util/design_constants.dart';
@@ -25,7 +27,7 @@ class OnboardingCaloriesSlide extends StatelessWidget {
           ),
           const SizedBox(height: DesignConstants.spacingS),
           Text(
-            l10n.onboardingGoalCalories,
+            l10n.dailyEnergy,
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 16,
@@ -42,7 +44,7 @@ class OnboardingCaloriesSlide extends StatelessWidget {
               color: Colors.orange,
             ),
             decoration: InputDecoration(
-              suffixText: l10n.unit_kcal,
+              suffixText: context.energyUnit.symbol,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(20),
               ),

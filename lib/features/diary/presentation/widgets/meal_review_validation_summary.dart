@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../generated/app_localizations.dart';
@@ -47,7 +49,7 @@ class _MealReviewValidationSummaryState
     final isExpanded = _validationExpanded || shouldAutoExpand;
 
     final compactTotals =
-        '${validation.totals.kcalRounded} kcal · '
+        '${context.energyUnit.format(validation.totals.kcal)} · '
         'P${validation.totals.proteinRounded} · '
         'C${validation.totals.carbsRounded} · '
         'F${validation.totals.fatRounded}';
@@ -123,7 +125,7 @@ class _MealReviewValidationSummaryState
                         (issue) => Padding(
                           padding: const EdgeInsets.only(top: 2),
                           child: Text(
-                            '\u2022 ${aiValidationIssueText(l10n, issue)}',
+                            '\u2022 ${aiValidationIssueText(l10n, issue, context.energyUnit)}',
                             style: theme.textTheme.bodySmall,
                           ),
                         ),
@@ -165,7 +167,7 @@ class _MealReviewValidationSummaryState
             (issue) => Padding(
               padding: const EdgeInsets.only(bottom: DesignConstants.spacingXS),
               child: Text(
-                '\u2022 ${aiValidationIssueText(l10n, issue)}',
+                '\u2022 ${aiValidationIssueText(l10n, issue, ctx.energyUnit)}',
                 style: Theme.of(ctx).textTheme.bodySmall,
               ),
             ),

@@ -1,3 +1,5 @@
+import '../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../generated/app_localizations.dart';
@@ -83,10 +85,10 @@ HomeWidgetSnapshot buildHomeWidgetSnapshot({
     tiles: [
       HomeWidgetTile(
         slot: HomeWidgetSlot.calories,
-        label: l10n.calories,
-        unit: 'kcal',
-        value: nutrition.calories.toDouble(),
-        target: nutrition.targetCalories.toDouble(),
+        label: unitService.energyUnit.title(l10n),
+        unit: unitService.energyUnit.symbol,
+        value: unitService.energyUnit.display(nutrition.calories),
+        target: unitService.energyUnit.display(nutrition.targetCalories),
         colorHex: homeWidgetColorHex(Colors.orange),
       ),
       HomeWidgetTile(

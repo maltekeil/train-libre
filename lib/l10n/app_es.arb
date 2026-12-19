@@ -23,6 +23,14 @@
   "noTimerLabel": "Sin temporizador",
   "appTitle": "Train Libre",
   "bannerText": "Recomendación / Entrenamiento actual",
+  "energy": "Energía",
+  "energyUnit": "Unidad de energía",
+  "kilocalories": "Kilocalorías",
+  "kilojoules": "Kilojulios",
+  "dailyEnergy": "Energía diaria",
+  "avgEnergy": "Energía media",
+  "energyDailyLabel": "Energía / día",
+  "dailyEnergyTarget": "Objetivo diario de energía",
   "calories": "Calorías",
   "water": "Agua",
   "protein": "Proteínas",
@@ -396,7 +404,7 @@
       }
     }
   },
-  "foodItemSubtitle": "{brand} - {calories} kcal / 100 g",
+  "foodItemSubtitle": "{brand} - {calories} {unit} / 100 g",
   "@foodItemSubtitle": {
     "placeholders": {
       "brand": {
@@ -1388,8 +1396,8 @@
   "aiValidationAmbiguousDbMatch": "Hay varias coincidencias posibles con una probabilidad similar.",
   "aiValidationStateMismatch": "El estado del alimento propuesto por la IA puede no coincidir con el de la entrada de la base de datos.",
   "aiValidationZeroNutritionMatch": "La entrada coincidente no tiene datos nutricionales utilizables.",
-  "aiValidationImplausibleFoodDensity": "El alimento coincidente tiene un valor de kcal por 100 g inusualmente alto.",
-  "aiValidationMacroEnergyMismatch": "Los macronutrientes del alimento coincidente no concuerdan con sus kcal.",
+  "aiValidationImplausibleFoodDensity": "El alimento coincidente tiene un valor de {unit} por 100 g inusualmente alto.",
+  "aiValidationMacroEnergyMismatch": "Los macronutrientes del alimento coincidente no concuerdan con sus {unit}.",
   "aiValidationImplausibleItemNutrition": "Los valores nutricionales de esta cantidad son inusualmente altos.",
   "aiValidationEmptyMeal": "La IA no ha devuelto ningún alimento para la comida.",
   "aiValidationAllItemsUnmatched": "No se ha podido encontrar una coincidencia para ningún alimento en la base de datos local.",
@@ -1401,12 +1409,12 @@
       }
     }
   },
-  "aiValidationZeroTotalKcal": "Los alimentos coincidentes suman 0 kcal.",
-  "aiValidationCaptureTotalKcalExtreme": "El total de kcal parece demasiado alto para una sola comida.",
-  "aiValidationCaptureTotalKcalHigh": "El total de kcal es inusualmente alto; revisa las porciones.",
+  "aiValidationZeroTotalKcal": "Los alimentos coincidentes suman 0 {unit}.",
+  "aiValidationCaptureTotalKcalExtreme": "El total de {unit} parece demasiado alto para una sola comida.",
+  "aiValidationCaptureTotalKcalHigh": "El total de {unit} es inusualmente alto; revisa las porciones.",
   "aiValidationMacroTotalExtreme": "El total de macronutrientes parece demasiado alto.",
   "aiValidationMacroTotalHigh": "El total de macronutrientes es inusualmente alto; revisa las porciones.",
-  "aiValidationTargetKcalMismatch": "Las calorías difieren del objetivo en {delta} kcal.",
+  "aiValidationTargetKcalMismatch": "Las calorías difieren del objetivo en {delta} {unit}.",
   "@aiValidationTargetKcalMismatch": {
     "placeholders": {
       "delta": {
@@ -1924,7 +1932,7 @@
   },
   "bodyNutritionCorrelationTitle": "Tendencias de peso y nutrición",
   "metricsWeightChange": "Cambio de peso",
-  "analyticsKcalPerDay": "kcal/día",
+  "analyticsKcalPerDay": "{unit}/día",
   "analyticsDaysWithWeightData": "días con datos de peso",
   "analyticsDayUnitLabel": "días",
   "analyticsPerDayLabel": "por día",
@@ -2363,7 +2371,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceLine": "Mantenimiento estimado: {value} kcal",
+  "adaptiveRecommendationMaintenanceLine": "Mantenimiento estimado: {value} {unit}",
   "@adaptiveRecommendationMaintenanceLine": {
     "placeholders": {
       "value": {
@@ -2371,7 +2379,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceRangeLine": "Intervalo probable: {lower}-{upper} kcal",
+  "adaptiveRecommendationMaintenanceRangeLine": "Intervalo probable: {lower}-{upper} {unit}",
   "@adaptiveRecommendationMaintenanceRangeLine": {
     "placeholders": {
       "lower": {
@@ -2386,7 +2394,7 @@
   "adaptiveRecommendationUncertaintyHintModerate": "El intervalo probable de mantenimiento es moderado por ahora. Es normal que varíe algo de una semana a otra.",
   "adaptiveRecommendationUncertaintyHintWide": "El intervalo probable de mantenimiento aún es amplio. Es normal mientras reunimos datos más constantes.",
   "adaptiveRecommendationStabilizingHint": "Aún estamos ajustando el cálculo a tu fase reciente, así que la estimación puede variar más de lo habitual.",
-  "adaptiveRecommendationCaloriesValue": "{value} kcal",
+  "adaptiveRecommendationCaloriesValue": "{value} {unit}",
   "@adaptiveRecommendationCaloriesValue": {
     "placeholders": {
       "value": {
@@ -2478,7 +2486,7 @@
   "adaptiveRecommendationWhyTitle": "¿Por qué esta recomendación?",
   "adaptiveRecommendationWhySubtitle": "Estimación de mantenimiento, calidad de los datos y detalles del cálculo",
   "adaptiveRecommendationMaintenanceSourceLabel": "Datos previos del perfil + registros recientes",
-  "adaptiveRecommendationMaintenanceUnit": "kcal/día",
+  "adaptiveRecommendationMaintenanceUnit": "{unit}/día",
   "adaptiveRecommendationMacroTargetsLabel": "Objetivos recomendados",
   "adaptiveRecommendationAlreadyActive": "Ya está activo",
   "adaptiveRecommendationTargetChange": "{value} respecto al objetivo actual",
@@ -2489,9 +2497,9 @@
       }
     }
   },
-  "adaptiveRecommendationTargetCaloriesLabel": "Objetivo de kcal",
+  "adaptiveRecommendationTargetCaloriesLabel": "Objetivo de {unit}",
   "adaptiveRecommendationDataQualityLabel": "Calidad de los datos",
-  "adaptiveRecommendationTrajectoryCorrectionLine": "Ajuste de tendencia: {value} kcal/día",
+  "adaptiveRecommendationTrajectoryCorrectionLine": "Ajuste de tendencia: {value} {unit}/día",
   "@adaptiveRecommendationTrajectoryCorrectionLine": {
     "placeholders": {
       "value": {
@@ -2862,7 +2870,7 @@
       }
     }
   },
-  "recommendationBannerText": "Hay nuevos objetivos disponibles ({delta} kcal).",
+  "recommendationBannerText": "Hay nuevos objetivos disponibles ({delta} {unit}).",
   "@recommendationBannerText": {
     "placeholders": {
       "delta": {
@@ -3392,7 +3400,7 @@
     }
   },
   "mealDeleteAllTitle": "Eliminar la comida y sus entradas",
-  "mealDeleteAllBody": "{count, plural, =1{La foto, la agrupación y la entrada desaparecerán del diario. Se restarán {kcal} kcal del total del día.} other{La foto, la agrupación y las {count} entradas desaparecerán del diario. Se restarán {kcal} kcal del total del día.}}",
+  "mealDeleteAllBody": "{count, plural, =1{La foto, la agrupación y la entrada desaparecerán del diario. Se restarán {kcal} {unit} del total del día.} other{La foto, la agrupación y las {count} entradas desaparecerán del diario. Se restarán {kcal} {unit} del total del día.}}",
   "@mealDeleteAllBody": {
     "placeholders": {
       "count": {
@@ -3826,7 +3834,7 @@
   "weeklyReviewCaloriesTitle": "Objetivo diario de calorías",
   "weeklyReviewCaloriesCurrent": "Actual",
   "weeklyReviewCaloriesRecommended": "Recomendado",
-  "weeklyReviewCaloriesChange": "{change} kcal/día",
+  "weeklyReviewCaloriesChange": "{change} {unit}/día",
   "@weeklyReviewCaloriesChange": {
     "placeholders": {
       "change": {
@@ -4050,7 +4058,7 @@
   },
   "weeklyGoalReviewNotificationTitle": "Revisión semanal lista",
   "weeklyGoalReviewNotificationBody": "Tu nueva revisión de 7 días está disponible en el centro de nutrición.",
-  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}: tu recomendación actualizada es de {calories} kcal al día. Abre la revisión para ver todos los detalles.",
+  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}: tu recomendación actualizada es de {calories} {unit} al día. Abre la revisión para ver todos los detalles.",
   "@weeklyGoalReviewNotificationDetailedBody": {
     "placeholders": {
       "goalTitle": {

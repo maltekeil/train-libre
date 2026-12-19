@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -59,7 +61,7 @@ class FoodEntryTile extends StatelessWidget {
               )
             : trackedItem.item.getLocalizedName(context),
         amountLabel: '${trackedItem.entry.quantityInGrams}${l10n.unit_grams}',
-        energyLabel: '${trackedItem.calculatedCalories} ${l10n.unit_kcal}',
+        energyLabel: context.energyUnit.format(trackedItem.calculatedCalories),
       ),
     );
   }

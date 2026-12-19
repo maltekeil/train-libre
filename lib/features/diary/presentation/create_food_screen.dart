@@ -1,5 +1,7 @@
 // lib/screens/create_food_screen.dart (Final & De-Materialisiert)
 
+import '../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/sources/product_local_data_source.dart';
@@ -57,7 +59,9 @@ class _CreateFoodScreenState extends State<CreateFoodScreen> {
       final item = widget.foodItemToEdit!;
       _nameController.text = item.name;
       _brandController.text = item.brand;
-      _caloriesController.text = item.calories.toString();
+      _caloriesController.text = context.readEnergyUnit
+          .rounded(item.calories)
+          .toString();
       _proteinController.text = item.protein.toString();
       _carbsController.text = item.carbs.toString();
       _fatController.text = item.fat.toString();
@@ -93,7 +97,9 @@ class _CreateFoodScreenState extends State<CreateFoodScreen> {
     final fat =
         double.tryParse(_fatController.text.replaceAll(',', '.')) ?? 0.0;
     final calories = (protein * 4) + (carbs * 4) + (fat * 9);
-    _caloriesController.text = calories.round().toString();
+    _caloriesController.text = context.readEnergyUnit
+        .rounded(calories)
+        .toString();
   }
 
   Future<void> _saveFoodItem() async {
@@ -113,7 +119,9 @@ class _CreateFoodScreenState extends State<CreateFoodScreen> {
             : "user_created_${DateTime.now().millisecondsSinceEpoch}",
         name: _nameController.text,
         brand: _brandController.text,
-        calories: int.tryParse(_caloriesController.text) ?? 0,
+        calories:
+            context.readEnergyUnit.parseWholeKcal(_caloriesController.text) ??
+            0,
         protein: double.tryParse(_proteinController.text) ?? 0.0,
         carbs: double.tryParse(_carbsController.text) ?? 0.0,
         fat: double.tryParse(_fatController.text) ?? 0.0,
@@ -204,7 +212,8 @@ class _CreateFoodScreenState extends State<CreateFoodScreen> {
               const SizedBox(height: DesignConstants.spacingL),
               _buildFoodInputField(
                 controller: _caloriesController,
-                label: l10n.formFieldCalories,
+                label:
+                    '${context.energyUnit.title(l10n)} (${context.energyUnit.symbol})',
                 isNumeric: true, // Fix
                 suffixIcon: IconButton(
                   tooltip: l10n.adaptiveRecommendationRecalculateNowAction,
@@ -282,6 +291,12 @@ class _CreateFoodScreenState extends State<CreateFoodScreen> {
             return l10n.validatorPleaseEnterName;
           }
           // FIX: Validation only for numeric fields.
+          if (controller == _caloriesController &&
+              value != null &&
+              value.isNotEmpty &&
+              context.readEnergyUnit.parseWholeKcal(value) == null) {
+            return l10n.validatorPleaseEnterNumber;
+          }
           if (isNumeric &&
               value != null &&
               value.isNotEmpty &&

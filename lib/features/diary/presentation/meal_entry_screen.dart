@@ -1,5 +1,6 @@
 // lib/features/diary/presentation/meal_entry_screen.dart
 
+import '../../../util/energy_display.dart';
 import '../data/meal_photo_store.dart';
 import '../domain/models/meal_capture_meta.dart';
 
@@ -870,7 +871,7 @@ class _MealEntryScreenState extends State<MealEntryScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                '$_totalKcal kcal',
+                context.energyUnit.format(_totalKcal),
                 style: TextStyle(
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w800,

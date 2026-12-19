@@ -129,8 +129,11 @@ class _StatisticsOverviewCardState extends State<StatisticsOverviewCard>
                 const SizedBox(height: DesignConstants.spacingS),
                 row(
                   ValueSummaryCard(
-                    label: l10n.statisticsOverviewCalories,
-                    value: '2,400 kcal',
+                    label: units.energyUnit.isKilojoules
+                        ? l10n.energyDailyLabel
+                        : l10n.statisticsOverviewCalories,
+                    value:
+                        '${number.format(units.energyUnit.rounded(2400))} ${units.energyUnit.symbol}',
                     subtitle: l10n.statisticsOverview30Days,
                   ),
                   ValueSummaryCard(
@@ -208,10 +211,12 @@ class _StatisticsOverviewCardState extends State<StatisticsOverviewCard>
             const SizedBox(height: DesignConstants.spacingS),
             row(
               ValueSummaryCard(
-                label: l10n.statisticsOverviewCalories,
+                label: units.energyUnit.isKilojoules
+                    ? l10n.energyDailyLabel
+                    : l10n.statisticsOverviewCalories,
                 value: data.nutrition.trackedDays == 0
                     ? '—'
-                    : '${number.format(data.nutrition.avgCalories)} kcal',
+                    : '${number.format(units.energyUnit.rounded(data.nutrition.avgCalories))} ${units.energyUnit.symbol}',
                 subtitle: l10n.statisticsOverview30Days,
               ),
               ValueSummaryCard(

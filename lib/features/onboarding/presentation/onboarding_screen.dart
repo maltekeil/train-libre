@@ -1,5 +1,7 @@
 // lib/screens/onboarding_screen.dart
 
+import '../../../util/energy_display.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -230,6 +232,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         widget.recommendationService ??
         AdaptiveNutritionRecommendationService(databaseHelper: _databaseHelper);
     _loadAdaptiveGoalSettings();
+    _calController.text = _unitService.energyUnit.rounded(2500).toString();
     _initSelectedCountry();
 
     _goalFlowState.onBaselineChanged = (weightKg) {
@@ -482,7 +485,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         : unitService.convertToMetric(weightInput, UnitDimension.weight);
 
     setState(() {
-      _calController.text = recommendation.recommendedCalories.toString();
+      _calController.text = unitService.energyUnit
+          .rounded(recommendation.recommendedCalories)
+          .toString();
       _protController.text = recommendation.recommendedProteinGrams.toString();
       _carbController.text = recommendation.recommendedCarbsGrams.toString();
       _fatController.text = recommendation.recommendedFatGrams.toString();
@@ -501,7 +506,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _activeGoalInputsMatchRecommendation(
     NutritionRecommendation recommendation,
   ) {
-    return (int.tryParse(_calController.text) ?? -1) ==
+    return (_unitService.energyUnit.parseWholeKcal(_calController.text) ??
+                -1) ==
             recommendation.recommendedCalories &&
         (int.tryParse(_protController.text) ?? -1) ==
             recommendation.recommendedProteinGrams &&
@@ -519,7 +525,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     // Explicitly persist selected unit system to SharedPreferences and Database
     await unitService.setUnitSystem(unitService.unitSystem);
 
-    final int calories = int.tryParse(_calController.text) ?? 2500;
+    final int calories =
+        _unitService.energyUnit.parseWholeKcal(_calController.text) ?? 2500;
     final int protein = int.tryParse(_protController.text) ?? 180;
     final int carbs = int.tryParse(_carbController.text) ?? 250;
     final int fat = int.tryParse(_fatController.text) ?? 80;
@@ -1364,6 +1371,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                     UnitSystemSlide(
                       selectedSystem: _unitService.unitSystem,
+                      selectedEnergyUnit: _unitService.energyUnit,
+                      onSelectEnergyUnit: (unit) async {
+                        final kcal = _unitService.energyUnit.parseWholeKcal(
+                          _calController.text,
+                        );
+                        if (kcal != null) {
+                          _calController.text = unit.rounded(kcal).toString();
+                        }
+                        await _unitService.setEnergyUnit(unit);
+                        if (mounted) setState(() {});
+                      },
                       onSelectSystem: (system) async {
                         await context.read<UnitService>().setUnitSystem(system);
                         setState(() {});
@@ -1917,8 +1935,8 @@ class _OnboardingNutritionStep extends StatelessWidget {
           const SizedBox(height: DesignConstants.spacingXL),
           _OnboardingNumberField(
             controller: calController,
-            label: l10n.onboardingGoalCalories,
-            suffix: l10n.unit_kcal,
+            label: l10n.dailyEnergy,
+            suffix: context.energyUnit.symbol,
           ),
           const SizedBox(height: DesignConstants.spacingM),
           _OnboardingNumberField(

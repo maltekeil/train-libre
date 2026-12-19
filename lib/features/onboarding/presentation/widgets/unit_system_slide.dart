@@ -1,3 +1,6 @@
+import '../../../../util/energy_display.dart';
+import '../../../../services/energy_unit.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../util/design_constants.dart';
@@ -11,11 +14,15 @@ import 'springy_scale.dart';
 
 class UnitSystemSlide extends StatelessWidget {
   final UnitSystem selectedSystem;
+  final EnergyUnit selectedEnergyUnit;
+  final ValueChanged<EnergyUnit> onSelectEnergyUnit;
   final ValueChanged<UnitSystem> onSelectSystem;
 
   const UnitSystemSlide({
     super.key,
     required this.selectedSystem,
+    required this.selectedEnergyUnit,
+    required this.onSelectEnergyUnit,
     required this.onSelectSystem,
   });
 
@@ -64,6 +71,25 @@ class UnitSystemSlide extends StatelessWidget {
                 subtitle: l10n.onboardingUnitImperialSubtitle,
                 icon: LucideIcons.globe,
                 selected: selectedSystem == UnitSystem.imperial,
+              ),
+            ),
+            const SizedBox(height: DesignConstants.spacingXL),
+            Text(l10n.energyUnit, style: theme.textTheme.titleMedium),
+            const SizedBox(height: DesignConstants.spacingS),
+            SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<EnergyUnit>(
+                segments: [
+                  for (final unit in EnergyUnit.values)
+                    ButtonSegment(
+                      value: unit,
+                      label: Text(unit.symbol),
+                      tooltip: unit.choice(l10n),
+                    ),
+                ],
+                selected: {selectedEnergyUnit},
+                onSelectionChanged: (values) =>
+                    onSelectEnergyUnit(values.single),
               ),
             ),
           ],

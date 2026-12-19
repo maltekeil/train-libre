@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../generated/app_localizations.dart';
@@ -77,7 +79,7 @@ class FluidEntryTile extends StatelessWidget {
       child: DiaryFoodRow(
         name: entry.name,
         amountLabel: '${entry.quantityInMl}${l10n.unit_milliliters}',
-        energyLabel: '${entry.kcal ?? 0} ${l10n.unit_kcal}',
+        energyLabel: context.energyUnit.format(entry.kcal ?? 0),
         extraColumns: extraColumns.isNotEmpty ? extraColumns : null,
       ),
     );

@@ -1,3 +1,5 @@
+import '../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../generated/app_localizations.dart';
@@ -54,7 +56,7 @@ class MacroBadgeRow extends StatelessWidget {
     final caffeineLabel = l10n?.caffeine ?? (isGerman ? 'Koffein' : 'Caffeine');
 
     final items = <String>[];
-    if (kcal != null) items.add('$kcal kcal');
+    if (kcal != null) items.add(context.energyUnit.format(kcal!));
     if (protein != null && protein! > 0) {
       items.add('${protein!.toStringAsFixed(0)}g P');
     }
@@ -90,7 +92,14 @@ class MacroBadgeRow extends StatelessWidget {
     final badges = <Widget>[];
 
     if (kcal != null) {
-      badges.add(_badge('$kcal', 'kcal', kcalColor, theme));
+      badges.add(
+        _badge(
+          context.energyUnit.rounded(kcal!).toString(),
+          context.energyUnit.symbol,
+          kcalColor,
+          theme,
+        ),
+      );
     }
     if (protein != null && protein! > 0) {
       badges.add(

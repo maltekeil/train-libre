@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -67,9 +69,10 @@ class BodyMetricsSectionCard extends StatelessWidget {
             unitService,
             locale: locale,
           );
-    final caloriesValue = displayBody == null || displayBody.loggedCalorieDays <= 0
+    final caloriesValue =
+        displayBody == null || displayBody.loggedCalorieDays <= 0
         ? '-'
-        : '${displayBody.avgDailyCalories.round()} ${l10n.analyticsKcalPerDay}';
+        : '${context.energyUnit.rounded(displayBody.avgDailyCalories)} ${l10n.analyticsKcalPerDay(context.energyUnit.symbol)}';
 
     Widget bodyContent = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,7 +92,9 @@ class BodyMetricsSectionCard extends StatelessWidget {
               const SizedBox(width: DesignConstants.spacingS),
               Expanded(
                 child: ValueSummaryCard(
-                  label: l10n.metricsAvgCalories,
+                  label: context.energyUnit.isKilojoules
+                      ? l10n.avgEnergy
+                      : l10n.metricsAvgCalories,
                   value: caloriesValue,
                   disableShadow: true,
                   useSecondarySurface: true,
@@ -124,7 +129,9 @@ class BodyMetricsSectionCard extends StatelessWidget {
             _legendDot(
               context,
               color: const Color(0xFFF97316),
-              label: l10n.analyticsBodyNutritionTotalCaloriesLabel,
+              label: context.energyUnit.isKilojoules
+                  ? '${l10n.energy} (kJ)'
+                  : l10n.analyticsBodyNutritionTotalCaloriesLabel,
               shape: BoxShape.rectangle,
             ),
           ],

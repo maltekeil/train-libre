@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -83,8 +83,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -92,9 +91,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -203,6 +200,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recommendation / Current Workout'**
   String get bannerText;
+
+  /// No description provided for @energy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get energy;
+
+  /// No description provided for @energyUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy unit'**
+  String get energyUnit;
+
+  /// No description provided for @kilocalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Kilocalories'**
+  String get kilocalories;
+
+  /// No description provided for @kilojoules.
+  ///
+  /// In en, this message translates to:
+  /// **'Kilojoules'**
+  String get kilojoules;
+
+  /// No description provided for @dailyEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily energy'**
+  String get dailyEnergy;
+
+  /// No description provided for @avgEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Average energy'**
+  String get avgEnergy;
+
+  /// No description provided for @energyDailyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy / day'**
+  String get energyDailyLabel;
+
+  /// No description provided for @dailyEnergyTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily energy target'**
+  String get dailyEnergyTarget;
 
   /// No description provided for @calories.
   ///
@@ -1983,8 +2028,8 @@ abstract class AppLocalizations {
   /// No description provided for @foodItemSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{brand} - {calories} kcal / 100g'**
-  String foodItemSubtitle(String brand, int calories);
+  /// **'{brand} - {calories} {unit} / 100g'**
+  String foodItemSubtitle(String brand, int calories, Object unit);
 
   /// No description provided for @foodListSubtitle.
   ///
@@ -6092,14 +6137,14 @@ abstract class AppLocalizations {
   /// No description provided for @aiValidationImplausibleFoodDensity.
   ///
   /// In en, this message translates to:
-  /// **'Matched food has unusually high kcal per 100g.'**
-  String get aiValidationImplausibleFoodDensity;
+  /// **'Matched food has unusually high {unit} per 100g.'**
+  String aiValidationImplausibleFoodDensity(Object unit);
 
   /// No description provided for @aiValidationMacroEnergyMismatch.
   ///
   /// In en, this message translates to:
-  /// **'Matched food macros do not align well with kcal.'**
-  String get aiValidationMacroEnergyMismatch;
+  /// **'Matched food macros do not align well with {unit}.'**
+  String aiValidationMacroEnergyMismatch(Object unit);
 
   /// No description provided for @aiValidationImplausibleItemNutrition.
   ///
@@ -6128,20 +6173,20 @@ abstract class AppLocalizations {
   /// No description provided for @aiValidationZeroTotalKcal.
   ///
   /// In en, this message translates to:
-  /// **'Matched items produce 0 kcal.'**
-  String get aiValidationZeroTotalKcal;
+  /// **'Matched items produce 0 {unit}.'**
+  String aiValidationZeroTotalKcal(Object unit);
 
   /// No description provided for @aiValidationCaptureTotalKcalExtreme.
   ///
   /// In en, this message translates to:
-  /// **'Total kcal is implausibly high for one captured meal.'**
-  String get aiValidationCaptureTotalKcalExtreme;
+  /// **'Total {unit} is implausibly high for one captured meal.'**
+  String aiValidationCaptureTotalKcalExtreme(Object unit);
 
   /// No description provided for @aiValidationCaptureTotalKcalHigh.
   ///
   /// In en, this message translates to:
-  /// **'Total kcal is unusually high; review portions.'**
-  String get aiValidationCaptureTotalKcalHigh;
+  /// **'Total {unit} is unusually high; review portions.'**
+  String aiValidationCaptureTotalKcalHigh(Object unit);
 
   /// No description provided for @aiValidationMacroTotalExtreme.
   ///
@@ -6158,8 +6203,8 @@ abstract class AppLocalizations {
   /// No description provided for @aiValidationTargetKcalMismatch.
   ///
   /// In en, this message translates to:
-  /// **'Calories miss the target by {delta} kcal.'**
-  String aiValidationTargetKcalMismatch(int delta);
+  /// **'Calories miss the target by {delta} {unit}.'**
+  String aiValidationTargetKcalMismatch(int delta, Object unit);
 
   /// No description provided for @aiValidationTargetProteinMismatch.
   ///
@@ -7634,8 +7679,8 @@ abstract class AppLocalizations {
   /// No description provided for @analyticsKcalPerDay.
   ///
   /// In en, this message translates to:
-  /// **'kcal/day'**
-  String get analyticsKcalPerDay;
+  /// **'{unit}/day'**
+  String analyticsKcalPerDay(Object unit);
 
   /// No description provided for @analyticsDaysWithWeightData.
   ///
@@ -9194,14 +9239,18 @@ abstract class AppLocalizations {
   /// No description provided for @adaptiveRecommendationMaintenanceLine.
   ///
   /// In en, this message translates to:
-  /// **'Maintenance estimate: {value} kcal'**
-  String adaptiveRecommendationMaintenanceLine(int value);
+  /// **'Maintenance estimate: {value} {unit}'**
+  String adaptiveRecommendationMaintenanceLine(int value, Object unit);
 
   /// No description provided for @adaptiveRecommendationMaintenanceRangeLine.
   ///
   /// In en, this message translates to:
-  /// **'Likely range: {lower}-{upper} kcal'**
-  String adaptiveRecommendationMaintenanceRangeLine(int lower, int upper);
+  /// **'Likely range: {lower}-{upper} {unit}'**
+  String adaptiveRecommendationMaintenanceRangeLine(
+    int lower,
+    int upper,
+    Object unit,
+  );
 
   /// No description provided for @adaptiveRecommendationUncertaintyHintNarrow.
   ///
@@ -9230,8 +9279,8 @@ abstract class AppLocalizations {
   /// No description provided for @adaptiveRecommendationCaloriesValue.
   ///
   /// In en, this message translates to:
-  /// **'{value} kcal'**
-  String adaptiveRecommendationCaloriesValue(int value);
+  /// **'{value} {unit}'**
+  String adaptiveRecommendationCaloriesValue(int value, Object unit);
 
   /// No description provided for @adaptiveRecommendationProteinValue.
   ///
@@ -9330,8 +9379,8 @@ abstract class AppLocalizations {
   /// No description provided for @adaptiveRecommendationMaintenanceUnit.
   ///
   /// In en, this message translates to:
-  /// **'kcal/day'**
-  String get adaptiveRecommendationMaintenanceUnit;
+  /// **'{unit}/day'**
+  String adaptiveRecommendationMaintenanceUnit(Object unit);
 
   /// No description provided for @adaptiveRecommendationMacroTargetsLabel.
   ///
@@ -9354,8 +9403,8 @@ abstract class AppLocalizations {
   /// No description provided for @adaptiveRecommendationTargetCaloriesLabel.
   ///
   /// In en, this message translates to:
-  /// **'Target kcal'**
-  String get adaptiveRecommendationTargetCaloriesLabel;
+  /// **'Target {unit}'**
+  String adaptiveRecommendationTargetCaloriesLabel(Object unit);
 
   /// No description provided for @adaptiveRecommendationDataQualityLabel.
   ///
@@ -9366,8 +9415,11 @@ abstract class AppLocalizations {
   /// No description provided for @adaptiveRecommendationTrajectoryCorrectionLine.
   ///
   /// In en, this message translates to:
-  /// **'Trajectory adjustment: {value} kcal/day'**
-  String adaptiveRecommendationTrajectoryCorrectionLine(String value);
+  /// **'Trajectory adjustment: {value} {unit}/day'**
+  String adaptiveRecommendationTrajectoryCorrectionLine(
+    String value,
+    Object unit,
+  );
 
   /// No description provided for @adaptiveRecommendationTrajectoryCorrectionExplanation.
   ///
@@ -10991,8 +11043,8 @@ abstract class AppLocalizations {
   /// No description provided for @recommendationBannerText.
   ///
   /// In en, this message translates to:
-  /// **'New targets available ({delta} kcal).'**
-  String recommendationBannerText(String delta);
+  /// **'New targets available ({delta} {unit}).'**
+  String recommendationBannerText(String delta, Object unit);
 
   /// No description provided for @recommendationBannerApply.
   ///
@@ -12503,8 +12555,8 @@ abstract class AppLocalizations {
   /// No description provided for @mealDeleteAllBody.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{The photo, the grouping and the entry disappear from the diary. {kcal} kcal are removed from your day.} other{The photo, the grouping and all {count} entries disappear from the diary. {kcal} kcal are removed from your day.}}'**
-  String mealDeleteAllBody(int count, int kcal);
+  /// **'{count, plural, =1{The photo, the grouping and the entry disappear from the diary. {kcal} {unit} are removed from your day.} other{The photo, the grouping and all {count} entries disappear from the diary. {kcal} {unit} are removed from your day.}}'**
+  String mealDeleteAllBody(int count, int kcal, Object unit);
 
   /// No description provided for @reanalysisTitle.
   ///
@@ -14483,8 +14535,8 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyReviewCaloriesChange.
   ///
   /// In en, this message translates to:
-  /// **'{change} kcal/day'**
-  String weeklyReviewCaloriesChange(String change);
+  /// **'{change} {unit}/day'**
+  String weeklyReviewCaloriesChange(String change, Object unit);
 
   /// No description provided for @weeklyReviewCaloriesComparison.
   ///
@@ -15345,10 +15397,11 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyGoalReviewNotificationDetailedBody.
   ///
   /// In en, this message translates to:
-  /// **'{goalTitle}: your updated recommendation is {calories} kcal per day. Open the review for the full reasoning.'**
+  /// **'{goalTitle}: your updated recommendation is {calories} {unit} per day. Open the review for the full reasoning.'**
   String weeklyGoalReviewNotificationDetailedBody(
     String goalTitle,
     int calories,
+    Object unit,
   );
 
   /// No description provided for @goalTargetDateReminderTitle.

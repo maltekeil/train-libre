@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
@@ -40,7 +42,7 @@ class MacroEntryTile extends StatelessWidget {
             ? entry.name!.trim()
             : l10n.macroEntryDefaultName,
         amountLabel: amount,
-        energyLabel: '${entry.totalCalories.round()} ${l10n.unit_kcal}',
+        energyLabel: context.energyUnit.format(entry.totalCalories),
       ),
     );
   }
@@ -204,9 +206,9 @@ class _MacroEntryDetailsState extends State<_MacroEntryDetails> {
 
     final coreMetrics = [
       _MacroMetric(
-        l10n.calories,
-        core(entry.calories),
-        'kcal',
+        context.energyUnit.title(l10n),
+        context.energyUnit.display(core(entry.calories)),
+        context.energyUnit.symbol,
         colors?.calories ?? Colors.orange,
         decimals: 0,
       ),

@@ -25,7 +25,8 @@ class ShareExportFormatter {
       ];
       if (set['reps'] != null) parts.add('${set['reps']} ${l10n.repsShort}');
       if (set['weight'] is num) parts.add(weight(set['weight'] as num));
-      final rpe = set['rpe'] as num? ??
+      final rpe =
+          set['rpe'] as num? ??
           (set['rir'] is num ? 10 - (set['rir'] as num) : null);
       if (rpe != null) parts.add('RPE ${number.format(rpe)}');
       return parts.join(' · ');
@@ -95,7 +96,7 @@ class ShareExportFormatter {
         buffer
           ..writeln('${l10n.sharePortions}: ${payload.data['portions'] ?? 1}')
           ..writeln(
-            '${l10n.shareTotal}: ${number.format(total('kcal').round())} kcal · '
+            '${l10n.shareTotal}: ${number.format(units.energyUnit.rounded(total('kcal')))} ${units.energyUnit.symbol} · '
             'P ${number.format(total('protein'))} g · '
             'C ${number.format(total('carbs'))} g · '
             'F ${number.format(total('fat'))} g',

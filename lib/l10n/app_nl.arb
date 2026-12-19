@@ -23,6 +23,14 @@
   "noTimerLabel": "Geen timer",
   "appTitle": "Train Libre",
   "bannerText": "Aanbeveling / Huidige training",
+  "energy": "Energie",
+  "energyUnit": "Energie-eenheid",
+  "kilocalories": "Kilocalorieën",
+  "kilojoules": "Kilojoules",
+  "dailyEnergy": "Dagelijkse energie",
+  "avgEnergy": "Gem. energie",
+  "energyDailyLabel": "Energie / dag",
+  "dailyEnergyTarget": "Dagelijks energiedoel",
   "calories": "Calorieën",
   "water": "Water",
   "protein": "Eiwitten",
@@ -396,7 +404,7 @@
       }
     }
   },
-  "foodItemSubtitle": "{brand} - {calories} kcal / 100 g",
+  "foodItemSubtitle": "{brand} - {calories} {unit} / 100 g",
   "@foodItemSubtitle": {
     "placeholders": {
       "brand": {
@@ -1388,8 +1396,8 @@
   "aiValidationAmbiguousDbMatch": "Meerdere overeenkomsten in de lokale database zijn even aannemelijk.",
   "aiValidationStateMismatch": "De toestand van het door AI voorgestelde voedingsmiddel komt mogelijk niet overeen met de databasevermelding.",
   "aiValidationZeroNutritionMatch": "De overeenkomende databasevermelding bevat geen bruikbare voedingswaarden.",
-  "aiValidationImplausibleFoodDensity": "Het overeenkomende voedingsmiddel heeft een ongewoon hoge kcal-waarde per 100 g.",
-  "aiValidationMacroEnergyMismatch": "De macro’s van het overeenkomende voedingsmiddel passen niet goed bij de kcal-waarde.",
+  "aiValidationImplausibleFoodDensity": "Het overeenkomende voedingsmiddel heeft een ongewoon hoge {unit}-waarde per 100 g.",
+  "aiValidationMacroEnergyMismatch": "De macro’s van het overeenkomende voedingsmiddel passen niet goed bij de {unit}-waarde.",
   "aiValidationImplausibleItemNutrition": "De voedingswaarden voor deze hoeveelheid zijn ongewoon hoog.",
   "aiValidationEmptyMeal": "AI heeft geen voedingsmiddelen voor de maaltijd teruggegeven.",
   "aiValidationAllItemsUnmatched": "Geen van de voedingsmiddelen komt overeen met de lokale database.",
@@ -1401,12 +1409,12 @@
       }
     }
   },
-  "aiValidationZeroTotalKcal": "De overeenkomende voedingsmiddelen bevatten samen 0 kcal.",
-  "aiValidationCaptureTotalKcalExtreme": "Het totale aantal kcal lijkt onwaarschijnlijk hoog voor één maaltijd.",
-  "aiValidationCaptureTotalKcalHigh": "Het totale aantal kcal is ongewoon hoog. Controleer de porties.",
+  "aiValidationZeroTotalKcal": "De overeenkomende voedingsmiddelen bevatten samen 0 {unit}.",
+  "aiValidationCaptureTotalKcalExtreme": "Het totale aantal {unit} lijkt onwaarschijnlijk hoog voor één maaltijd.",
+  "aiValidationCaptureTotalKcalHigh": "Het totale aantal {unit} is ongewoon hoog. Controleer de porties.",
   "aiValidationMacroTotalExtreme": "Het totaal aan macro’s lijkt onwaarschijnlijk hoog.",
   "aiValidationMacroTotalHigh": "Het totaal aan macro’s is ongewoon hoog. Controleer de porties.",
-  "aiValidationTargetKcalMismatch": "De calorieën wijken {delta} kcal af van het doel.",
+  "aiValidationTargetKcalMismatch": "De calorieën wijken {delta} {unit} af van het doel.",
   "@aiValidationTargetKcalMismatch": {
     "placeholders": {
       "delta": {
@@ -1924,7 +1932,7 @@
   },
   "bodyNutritionCorrelationTitle": "Trends in gewicht en voeding",
   "metricsWeightChange": "Gewichtsverandering",
-  "analyticsKcalPerDay": "kcal/dag",
+  "analyticsKcalPerDay": "{unit}/dag",
   "analyticsDaysWithWeightData": "dagen met gewichtsgegevens",
   "analyticsDayUnitLabel": "dagen",
   "analyticsPerDayLabel": "per dag",
@@ -2363,7 +2371,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceLine": "Geschat onderhoud: {value} kcal",
+  "adaptiveRecommendationMaintenanceLine": "Geschat onderhoud: {value} {unit}",
   "@adaptiveRecommendationMaintenanceLine": {
     "placeholders": {
       "value": {
@@ -2371,7 +2379,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceRangeLine": "Waarschijnlijk bereik: {lower}-{upper} kcal",
+  "adaptiveRecommendationMaintenanceRangeLine": "Waarschijnlijk bereik: {lower}-{upper} {unit}",
   "@adaptiveRecommendationMaintenanceRangeLine": {
     "placeholders": {
       "lower": {
@@ -2386,7 +2394,7 @@
   "adaptiveRecommendationUncertaintyHintModerate": "Je waarschijnlijke onderhoudsbereik is nu gemiddeld. Schommelingen van week tot week zijn normaal.",
   "adaptiveRecommendationUncertaintyHintWide": "Je waarschijnlijke onderhoudsbereik is nog breed. Dat is normaal terwijl we meer consistente gegevens verzamelen.",
   "adaptiveRecommendationStabilizingHint": "We stemmen de berekening nog af op je recente fase. Daardoor kan deze schatting meer dan gebruikelijk veranderen.",
-  "adaptiveRecommendationCaloriesValue": "{value} kcal",
+  "adaptiveRecommendationCaloriesValue": "{value} {unit}",
   "@adaptiveRecommendationCaloriesValue": {
     "placeholders": {
       "value": {
@@ -2478,7 +2486,7 @@
   "adaptiveRecommendationWhyTitle": "Waarom dit advies?",
   "adaptiveRecommendationWhySubtitle": "Onderhoudsschatting, gegevenskwaliteit en berekening",
   "adaptiveRecommendationMaintenanceSourceLabel": "Profielbasis + recente registraties",
-  "adaptiveRecommendationMaintenanceUnit": "kcal/dag",
+  "adaptiveRecommendationMaintenanceUnit": "{unit}/dag",
   "adaptiveRecommendationMacroTargetsLabel": "Aanbevolen doelen",
   "adaptiveRecommendationAlreadyActive": "Al actief",
   "adaptiveRecommendationTargetChange": "{value} ten opzichte van het huidige doel",
@@ -2489,9 +2497,9 @@
       }
     }
   },
-  "adaptiveRecommendationTargetCaloriesLabel": "Caloriedoel",
+  "adaptiveRecommendationTargetCaloriesLabel": "Doel in {unit}",
   "adaptiveRecommendationDataQualityLabel": "Gegevenskwaliteit",
-  "adaptiveRecommendationTrajectoryCorrectionLine": "Trendcorrectie: {value} kcal/dag",
+  "adaptiveRecommendationTrajectoryCorrectionLine": "Trendcorrectie: {value} {unit}/dag",
   "@adaptiveRecommendationTrajectoryCorrectionLine": {
     "placeholders": {
       "value": {
@@ -2862,7 +2870,7 @@
       }
     }
   },
-  "recommendationBannerText": "Nieuwe doelen beschikbaar ({delta} kcal).",
+  "recommendationBannerText": "Nieuwe doelen beschikbaar ({delta} {unit}).",
   "@recommendationBannerText": {
     "placeholders": {
       "delta": {
@@ -3392,7 +3400,7 @@
     }
   },
   "mealDeleteAllTitle": "Maaltijd en invoeren verwijderen",
-  "mealDeleteAllBody": "{count, plural, =1{De foto, groepering en invoer verdwijnen uit je dagboek. Er wordt {kcal} kcal van je dagtotaal afgehaald.} other{De foto, groepering en alle {count} invoeren verdwijnen uit je dagboek. Er wordt {kcal} kcal van je dagtotaal afgehaald.}}",
+  "mealDeleteAllBody": "{count, plural, =1{De foto, groepering en invoer verdwijnen uit je dagboek. Er wordt {kcal} {unit} van je dagtotaal afgehaald.} other{De foto, groepering en alle {count} invoeren verdwijnen uit je dagboek. Er wordt {kcal} {unit} van je dagtotaal afgehaald.}}",
   "@mealDeleteAllBody": {
     "placeholders": {
       "count": {
@@ -3826,7 +3834,7 @@
   "weeklyReviewCaloriesTitle": "Dagelijks caloriedoel",
   "weeklyReviewCaloriesCurrent": "Huidig",
   "weeklyReviewCaloriesRecommended": "Aanbevolen",
-  "weeklyReviewCaloriesChange": "{change} kcal/dag",
+  "weeklyReviewCaloriesChange": "{change} {unit}/dag",
   "@weeklyReviewCaloriesChange": {
     "placeholders": {
       "change": {
@@ -4050,7 +4058,7 @@
   },
   "weeklyGoalReviewNotificationTitle": "Wekelijkse evaluatie klaar",
   "weeklyGoalReviewNotificationBody": "Je nieuwe evaluatie van 7 dagen staat klaar in de voedingshub.",
-  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}: je bijgewerkte advies is {calories} kcal per dag. Open de evaluatie voor de volledige toelichting.",
+  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}: je bijgewerkte advies is {calories} {unit} per dag. Open de evaluatie voor de volledige toelichting.",
   "@weeklyGoalReviewNotificationDetailedBody": {
     "placeholders": {
       "goalTitle": {

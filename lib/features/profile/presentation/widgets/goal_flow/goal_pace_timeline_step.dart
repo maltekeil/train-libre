@@ -1,3 +1,5 @@
+import '../../../../../util/energy_display.dart';
+
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -229,7 +231,7 @@ class GoalPaceTimelineStep extends StatelessWidget {
                       ),
                       const SizedBox(width: DesignConstants.spacingS),
                       Text(
-                        '${isLosing ? '-' : '+'}$dailyCalorieImpact ${l10n.analyticsKcalPerDay}',
+                        '${isLosing ? '-' : '+'}${context.energyUnit.rounded(dailyCalorieImpact)} ${l10n.analyticsKcalPerDay(context.energyUnit.symbol)}',
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: isLosing

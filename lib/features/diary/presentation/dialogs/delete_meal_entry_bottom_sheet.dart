@@ -1,5 +1,7 @@
 // lib/features/diary/presentation/dialogs/delete_meal_entry_bottom_sheet.dart
 
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../generated/app_localizations.dart';
@@ -132,7 +134,11 @@ class DeleteMealEntryBottomSheet {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      l10n.mealDeleteAllBody(itemCount, totalKcal),
+                      l10n.mealDeleteAllBody(
+                        itemCount,
+                        ctx.energyUnit.rounded(totalKcal),
+                        ctx.energyUnit.symbol,
+                      ),
                       style: TextStyle(
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w500,

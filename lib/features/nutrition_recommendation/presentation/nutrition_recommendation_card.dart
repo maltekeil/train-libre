@@ -1,3 +1,4 @@
+import '../../../util/energy_display.dart';
 import '../../../services/unit_service.dart';
 
 import 'package:provider/provider.dart';
@@ -288,8 +289,13 @@ class _GeneratedRecommendationContent extends StatelessWidget {
     final rangeLine = maintenanceEstimate == null
         ? null
         : l10n.adaptiveRecommendationMaintenanceRangeLine(
-            maintenanceEstimate!.credibleIntervalLowerCalories(),
-            maintenanceEstimate!.credibleIntervalUpperCalories(),
+            context.energyUnit.rounded(
+              maintenanceEstimate!.credibleIntervalLowerCalories(),
+            ),
+            context.energyUnit.rounded(
+              maintenanceEstimate!.credibleIntervalUpperCalories(),
+            ),
+            context.energyUnit.symbol,
           );
     final confidenceLabel = RecommendationUiCopy.confidenceLabel(
       l10n,
@@ -548,7 +554,10 @@ class _MaintenanceHero extends StatelessWidget {
     final accent = colorScheme.primary;
 
     return Semantics(
-      label: l10n.adaptiveRecommendationMaintenanceLine(value),
+      label: l10n.adaptiveRecommendationMaintenanceLine(
+        context.energyUnit.rounded(value),
+        context.energyUnit.symbol,
+      ),
       child: SummaryCard(
         margin: EdgeInsets.zero,
         padding: const EdgeInsets.all(DesignConstants.spacingM),
@@ -593,7 +602,7 @@ class _MaintenanceHero extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    '$value',
+                    context.energyUnit.rounded(value).toString(),
                     style: theme.textTheme.headlineMedium?.copyWith(
                       color: accent,
                       fontWeight: FontWeight.w900,
@@ -605,7 +614,9 @@ class _MaintenanceHero extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 6),
                     child: Text(
-                      l10n.adaptiveRecommendationMaintenanceUnit,
+                      l10n.adaptiveRecommendationMaintenanceUnit(
+                        context.energyUnit.symbol,
+                      ),
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.62),
                         fontWeight: FontWeight.w800,
@@ -717,12 +728,19 @@ class _MacroTargetGrid extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final items = [
       _MacroTarget(
-        label: l10n.adaptiveRecommendationTargetCaloriesLabel,
+        label: l10n.adaptiveRecommendationTargetCaloriesLabel(
+          context.energyUnit.symbol,
+        ),
         value: l10n.adaptiveRecommendationCaloriesValue(
+          context.energyUnit.rounded(recommendation.recommendedCalories),
+          context.energyUnit.symbol,
+        ),
+        currentValue: currentCalories == null
+            ? null
+            : context.energyUnit.rounded(currentCalories!),
+        recommendedValue: context.energyUnit.rounded(
           recommendation.recommendedCalories,
         ),
-        currentValue: currentCalories,
-        recommendedValue: recommendation.recommendedCalories,
       ),
       _MacroTarget(
         label: l10n.protein,
@@ -872,9 +890,8 @@ class _RecommendationContextPanel extends StatelessWidget {
           const SizedBox(height: DesignConstants.spacingS),
           _DetailLine(
             text: l10n.adaptiveRecommendationTrajectoryCorrectionLine(
-              trajectoryCorrectionCalories > 0
-                  ? '+$trajectoryCorrectionCalories'
-                  : '$trajectoryCorrectionCalories',
+              '${trajectoryCorrectionCalories > 0 ? '+' : ''}${context.energyUnit.rounded(trajectoryCorrectionCalories)}',
+              context.energyUnit.symbol,
             ),
             key: const Key('adaptive_recommendation_trajectory_correction'),
           ),

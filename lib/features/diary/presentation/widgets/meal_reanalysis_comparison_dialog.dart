@@ -1,5 +1,7 @@
 // lib/features/diary/presentation/widgets/meal_reanalysis_comparison_dialog.dart
 
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../generated/app_localizations.dart';
@@ -163,7 +165,7 @@ class MealReanalysisComparisonDialog extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '$prevKcal kcal',
+                          context.energyUnit.format(prevKcal),
                           style: TextStyle(
                             fontFamily: 'Inter',
                             fontWeight: FontWeight.w800,
@@ -241,7 +243,7 @@ class MealReanalysisComparisonDialog extends StatelessWidget {
                         Row(
                           children: [
                             Text(
-                              '$newKcal kcal',
+                              context.energyUnit.format(newKcal),
                               style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w800,

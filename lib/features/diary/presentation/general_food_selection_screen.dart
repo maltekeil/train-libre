@@ -1,3 +1,4 @@
+import '../../../util/energy_display.dart';
 import 'widgets/food_search_sections.dart';
 // ignore_for_file: curly_braces_in_flow_control_structures
 
@@ -202,7 +203,11 @@ class _GeneralFoodSelectionScreenState
           children: [
             Text(
               l10n
-                  .foodItemSubtitle('', item.calories)
+                  .foodItemSubtitle(
+                    '',
+                    context.energyUnit.rounded(item.calories),
+                    context.energyUnit.symbol,
+                  )
                   .replaceFirst(RegExp(r'^.*?-\s*'), ''),
             ),
             if (item.brand.isNotEmpty &&

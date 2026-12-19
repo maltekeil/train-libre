@@ -1,3 +1,5 @@
+import '../../util/energy_display.dart';
+
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -166,7 +168,9 @@ class ShareService {
         l10n?.measurementsScreenTitle ?? '[l10n:measurementsScreenTitle]';
 
     // Localized Labels
-    final labelCalories = l10n?.calories ?? '[l10n:calories]';
+    final labelCalories = l10n == null
+        ? '[l10n:calories]'
+        : unitService.energyUnit.title(l10n);
     final labelProtein = l10n?.protein ?? '[l10n:protein]';
     final labelCarbs = l10n?.carbs ?? '[l10n:carbs]';
     final labelFat = l10n?.fat ?? '[l10n:fat]';
@@ -192,7 +196,8 @@ class ShareService {
     final labelSleepEfficiency =
         l10n?.shareSleepEfficiency ?? '[l10n:shareSleepEfficiency]';
     final labelSleepHeartRate =
-        l10n?.sleepDashboardNightHeartRate ?? '[l10n:sleepDashboardNightHeartRate]';
+        l10n?.sleepDashboardNightHeartRate ??
+        '[l10n:sleepDashboardNightHeartRate]';
 
     final labelDailyGoal = l10n?.dailyGoalLabel ?? '[l10n:dailyGoalLabel]';
     final labelDailyLimit = l10n?.dailyLimitLabel ?? '[l10n:dailyLimitLabel]';
@@ -202,7 +207,7 @@ class ShareService {
     final labelWeight = unitService.suffixFor(UnitDimension.weight);
 
     // Units
-    final unitKcal = l10n?.unit_kcal ?? '[l10n:unit_kcal]';
+    final unitKcal = unitService.energyUnit.symbol;
     final unitG = l10n?.unit_grams ?? '[l10n:unit_grams]';
     final unitMl = l10n?.unit_milliliters ?? '[l10n:unit_milliliters]';
 
@@ -288,7 +293,7 @@ class ShareService {
             final fiberStr = ((item.fiber ?? 0.0) * ratio).toStringAsFixed(1);
 
             buffer.writeln(
-              '- $name: $grams$unitG - $kcal $unitKcal ($labelProtein: $pStr$unitG, $labelCarbs: $cStr$unitG, $labelFat: $fStr$unitG, $labelSugar: $sugarStr$unitG, $labelSalt: $saltStr$unitG, $labelFiber: $fiberStr$unitG)',
+              '- $name: $grams$unitG - ${unitService.energyUnit.rounded(kcal)} $unitKcal ($labelProtein: $pStr$unitG, $labelCarbs: $cStr$unitG, $labelFat: $fStr$unitG, $labelSugar: $sugarStr$unitG, $labelSalt: $saltStr$unitG, $labelFiber: $fiberStr$unitG)',
             );
 
             totalKcal += item.calories * ratio;
@@ -318,7 +323,7 @@ class ShareService {
           final salt = entry.totalSalt ?? 0;
           final fiber = entry.totalFiber ?? 0;
           buffer.writeln(
-            '- $name$amountLabel: $kcal $unitKcal ($labelProtein: ${protein.toStringAsFixed(1)}$unitG, $labelCarbs: ${carbs.toStringAsFixed(1)}$unitG, $labelFat: ${fat.toStringAsFixed(1)}$unitG, $labelSugar: ${sugar.toStringAsFixed(1)}$unitG, $labelSalt: ${salt.toStringAsFixed(1)}$unitG, $labelFiber: ${fiber.toStringAsFixed(1)}$unitG)',
+            '- $name$amountLabel: ${unitService.energyUnit.rounded(kcal)} $unitKcal ($labelProtein: ${protein.toStringAsFixed(1)}$unitG, $labelCarbs: ${carbs.toStringAsFixed(1)}$unitG, $labelFat: ${fat.toStringAsFixed(1)}$unitG, $labelSugar: ${sugar.toStringAsFixed(1)}$unitG, $labelSalt: ${salt.toStringAsFixed(1)}$unitG, $labelFiber: ${fiber.toStringAsFixed(1)}$unitG)',
           );
           totalKcal += kcal;
           totalProtein += protein.round();
@@ -360,7 +365,7 @@ class ShareService {
 
           final kcalForDisplay = entry.kcal ?? 0.0;
           final kcalStr = kcalForDisplay > 0
-              ? ' (${kcalForDisplay.round()} $unitKcal)'
+              ? ' (${unitService.energyUnit.rounded(kcalForDisplay)} $unitKcal)'
               : '';
           buffer.writeln('- $name: $ml$unitMl$kcalStr');
 
@@ -382,7 +387,7 @@ class ShareService {
 
       buffer.writeln('**$labelSummary:**');
       buffer.writeln(
-        '- $labelCalories: ${totalKcal.round()}${targetKcal != null ? ' / $targetKcal' : ''} $unitKcal',
+        '- $labelCalories: ${unitService.energyUnit.rounded(totalKcal)}${targetKcal != null ? ' / ${unitService.energyUnit.rounded(targetKcal)}' : ''} $unitKcal',
       );
       buffer.writeln(
         '- $labelProtein: ${totalProtein.toStringAsFixed(1)}${targetProtein != null ? ' / $targetProtein' : ''}$unitG',

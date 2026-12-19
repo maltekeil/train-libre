@@ -23,6 +23,14 @@
   "noTimerLabel": "Kein Timer",
   "appTitle": "Train Libre",
   "bannerText": "Empfehlung / Aktuelles Workout",
+  "energy": "Energie",
+  "energyUnit": "Energieeinheit",
+  "kilocalories": "Kilokalorien",
+  "kilojoules": "Kilojoule",
+  "dailyEnergy": "Tagesenergie",
+  "avgEnergy": "Ø Energie",
+  "energyDailyLabel": "Energie / Tag",
+  "dailyEnergyTarget": "Tägliches Energieziel",
   "calories": "Kalorien",
   "water": "Wasser",
   "protein": "Protein",
@@ -379,7 +387,7 @@
       }
     }
   },
-  "foodItemSubtitle": "{brand} - {calories} kcal / 100g",
+  "foodItemSubtitle": "{brand} - {calories} {unit} / 100g",
   "@foodItemSubtitle": {
     "placeholders": {
       "brand": {
@@ -1334,8 +1342,8 @@
   "aiValidationAmbiguousDbMatch": "Mehrere lokale Datenbank-Treffer wirken ähnlich plausibel.",
   "aiValidationStateMismatch": "Der Zustand des KI-Eintrags passt möglicherweise nicht zum Datenbankeintrag.",
   "aiValidationZeroNutritionMatch": "Der zugeordnete Datenbankeintrag enthält keine nutzbaren Nährwertdaten.",
-  "aiValidationImplausibleFoodDensity": "Das zugeordnete Lebensmittel hat ungewöhnlich viele kcal pro 100 g.",
-  "aiValidationMacroEnergyMismatch": "Die Makros des zugeordneten Lebensmittels passen nicht gut zu den kcal.",
+  "aiValidationImplausibleFoodDensity": "Das zugeordnete Lebensmittel hat ungewöhnlich viele {unit} pro 100 g.",
+  "aiValidationMacroEnergyMismatch": "Die Makros des zugeordneten Lebensmittels passen nicht gut zu den {unit}.",
   "aiValidationImplausibleItemNutrition": "Die Nährwerte für diese Menge sind ungewöhnlich hoch.",
   "aiValidationEmptyMeal": "Die KI hat keine Mahlzeiten-Elemente zurückgegeben.",
   "aiValidationAllItemsUnmatched": "Kein Element konnte der lokalen Lebensmitteldatenbank zugeordnet werden.",
@@ -1347,12 +1355,12 @@
       }
     }
   },
-  "aiValidationZeroTotalKcal": "Die zugeordneten Elemente ergeben 0 kcal.",
-  "aiValidationCaptureTotalKcalExtreme": "Die Gesamt-kcal sind für eine erfasste Mahlzeit unrealistisch hoch.",
-  "aiValidationCaptureTotalKcalHigh": "Die Gesamt-kcal sind ungewöhnlich hoch; bitte die Portionen prüfen.",
+  "aiValidationZeroTotalKcal": "Die zugeordneten Elemente ergeben 0 {unit}.",
+  "aiValidationCaptureTotalKcalExtreme": "Die Gesamt-{unit} sind für eine erfasste Mahlzeit unrealistisch hoch.",
+  "aiValidationCaptureTotalKcalHigh": "Die Gesamt-{unit} sind ungewöhnlich hoch; bitte die Portionen prüfen.",
   "aiValidationMacroTotalExtreme": "Die Gesamt-Makros sind unrealistisch hoch.",
   "aiValidationMacroTotalHigh": "Die Gesamt-Makros sind ungewöhnlich hoch; bitte die Portionen prüfen.",
-  "aiValidationTargetKcalMismatch": "Die Kalorien weichen um {delta} kcal vom Ziel ab.",
+  "aiValidationTargetKcalMismatch": "Die Kalorien weichen um {delta} {unit} vom Ziel ab.",
   "@aiValidationTargetKcalMismatch": {
     "placeholders": {
       "delta": {
@@ -1793,7 +1801,7 @@
   },
   "bodyNutritionCorrelationTitle": "Körper & Ernährung Trends",
   "metricsWeightChange": "Gewichtsänderung",
-  "analyticsKcalPerDay": "kcal/Tag",
+  "analyticsKcalPerDay": "{unit}/Tag",
   "analyticsDaysWithWeightData": "Tage mit Gewicht",
   "analyticsDayUnitLabel": "Tage",
   "analyticsPerDayLabel": "pro Tag",
@@ -2232,7 +2240,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceLine": "Erhaltungsschätzung: {value} kcal",
+  "adaptiveRecommendationMaintenanceLine": "Erhaltungsschätzung: {value} {unit}",
   "@adaptiveRecommendationMaintenanceLine": {
     "placeholders": {
       "value": {
@@ -2240,7 +2248,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceRangeLine": "Wahrscheinlicher Bereich: {lower}-{upper} kcal",
+  "adaptiveRecommendationMaintenanceRangeLine": "Wahrscheinlicher Bereich: {lower}-{upper} {unit}",
   "@adaptiveRecommendationMaintenanceRangeLine": {
     "placeholders": {
       "lower": {
@@ -2255,7 +2263,7 @@
   "adaptiveRecommendationUncertaintyHintModerate": "Dein wahrscheinlicher Erhaltungsbereich ist aktuell mittelbreit. Etwas Bewegung von Woche zu Woche ist normal.",
   "adaptiveRecommendationUncertaintyHintWide": "Dein wahrscheinlicher Erhaltungsbereich ist noch breit. Das ist normal, solange wir mehr stabile Daten sammeln.",
   "adaptiveRecommendationStabilizingHint": "Wir passen uns noch an deine letzte Phase an, daher kann sich die Schätzung aktuell stärker bewegen.",
-  "adaptiveRecommendationCaloriesValue": "{value} kcal",
+  "adaptiveRecommendationCaloriesValue": "{value} {unit}",
   "@adaptiveRecommendationCaloriesValue": {
     "placeholders": {
       "value": {
@@ -2347,13 +2355,13 @@
   "adaptiveRecommendationWhyTitle": "Warum diese Empfehlung?",
   "adaptiveRecommendationWhySubtitle": "Erhaltungsbedarf, Datenqualität und Berechnungsdetails",
   "adaptiveRecommendationMaintenanceSourceLabel": "Profil-Prior + aktuelle Logs",
-  "adaptiveRecommendationMaintenanceUnit": "kcal/Tag",
+  "adaptiveRecommendationMaintenanceUnit": "{unit}/Tag",
   "adaptiveRecommendationMacroTargetsLabel": "Empfohlene Ziele",
   "adaptiveRecommendationAlreadyActive": "Bereits aktiv",
   "adaptiveRecommendationTargetChange": "{value} zum aktuellen Ziel",
-  "adaptiveRecommendationTargetCaloriesLabel": "Ziel-kcal",
+  "adaptiveRecommendationTargetCaloriesLabel": "Ziel-{unit}",
   "adaptiveRecommendationDataQualityLabel": "Datenqualität",
-  "adaptiveRecommendationTrajectoryCorrectionLine": "Verlaufsanpassung: {value} kcal/Tag",
+  "adaptiveRecommendationTrajectoryCorrectionLine": "Verlaufsanpassung: {value} {unit}/Tag",
   "@adaptiveRecommendationTrajectoryCorrectionLine": {
     "placeholders": {
       "value": {
@@ -2704,7 +2712,7 @@
       }
     }
   },
-  "recommendationBannerText": "Neue Zielwerte verfügbar ({delta} kcal).",
+  "recommendationBannerText": "Neue Zielwerte verfügbar ({delta} {unit}).",
   "@recommendationBannerText": {
     "placeholders": {
       "delta": {
@@ -3063,7 +3071,7 @@
   "mealDeleteUngroupTitle": "Nur Gruppierung auflösen",
   "mealDeleteUngroupBody": "{count, plural, =1{Foto und Gruppierung werden entfernt. Der Eintrag bleibt einzeln im Tagebuch — deine Tageswerte ändern sich nicht.} other{Foto und Gruppierung werden entfernt. Die {count} Einträge bleiben einzeln im Tagebuch — deine Tageswerte ändern sich nicht.}}",
   "mealDeleteAllTitle": "Mahlzeit samt Einträgen löschen",
-  "mealDeleteAllBody": "{count, plural, =1{Foto, Gruppierung und der Eintrag verschwinden aus dem Tagebuch. {kcal} kcal werden von deinem Tag abgezogen.} other{Foto, Gruppierung und alle {count} Einträge verschwinden aus dem Tagebuch. {kcal} kcal werden von deinem Tag abgezogen.}}",
+  "mealDeleteAllBody": "{count, plural, =1{Foto, Gruppierung und der Eintrag verschwinden aus dem Tagebuch. {kcal} {unit} werden von deinem Tag abgezogen.} other{Foto, Gruppierung und alle {count} Einträge verschwinden aus dem Tagebuch. {kcal} {unit} werden von deinem Tag abgezogen.}}",
   "reanalysisTitle": "Neues Ergebnis",
   "reanalysisSubtitle": "Du entscheidest, was gespeichert bleibt.",
   "reanalysisPrevious": "BISHER",
@@ -3439,7 +3447,7 @@
   "weeklyReviewCaloriesTitle": "Tägliches Kalorienziel",
   "weeklyReviewCaloriesCurrent": "Aktuell",
   "weeklyReviewCaloriesRecommended": "Empfohlen",
-  "weeklyReviewCaloriesChange": "{change} kcal pro Tag",
+  "weeklyReviewCaloriesChange": "{change} {unit} pro Tag",
   "@weeklyReviewCaloriesChange": {"placeholders": {"change": {"type": "String"}}},
   "weeklyReviewCaloriesComparison": "{current} → {recommended} kcal/Tag ({change})",
   "@weeklyReviewCaloriesComparison": {"placeholders": {"current": {"type": "String"}, "recommended": {"type": "String"}, "change": {"type": "String"}}},
@@ -3603,7 +3611,7 @@
   "@workoutPlanReminderBody": {"placeholders": {"routineName": {"type": "String"}, "planName": {"type": "String"}}},
   "weeklyGoalReviewNotificationTitle": "Wöchentlicher Review bereit",
   "weeklyGoalReviewNotificationBody": "Dein neuer 7-Tage-Review steht im Nutrition Hub bereit.",
-  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}: Deine aktualisierte Empfehlung beträgt {calories} kcal pro Tag. Öffne den Review für die vollständige Begründung.",
+  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}: Deine aktualisierte Empfehlung beträgt {calories} {unit} pro Tag. Öffne den Review für die vollständige Begründung.",
   "@weeklyGoalReviewNotificationDetailedBody": {"placeholders": {"goalTitle": {"type": "String"}, "calories": {"type": "int"}}},
   "goalTargetDateReminderTitle": "Zieldatum erreicht",
   "goalTargetDateReachedBody": "Dein Zieldatum für '{goalTitle}' ist heute.",

@@ -1,3 +1,5 @@
+import 'unit_service.dart';
+
 import 'dart:async';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -446,10 +448,12 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
 
     final locale = WidgetsBinding.instance.platformDispatcher.locale;
     final l10n = lookupAppLocalizations(locale);
+    final energy = UnitService.storedEnergyUnit(prefs);
     final body = goalTitle != null && recommendedCalories != null
         ? l10n.weeklyGoalReviewNotificationDetailedBody(
             goalTitle,
-            recommendedCalories,
+            energy.rounded(recommendedCalories),
+            energy.symbol,
           )
         : l10n.weeklyGoalReviewNotificationBody;
 

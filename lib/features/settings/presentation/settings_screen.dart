@@ -1,3 +1,6 @@
+import '../../../util/energy_display.dart';
+import '../../../services/energy_unit.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -452,6 +455,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       : '${l10n.onboardingUnitImperial} (${l10n.onboardingUnitImperialSubtitle})',
                   leading: Icon(
                     LucideIcons.ruler_dimension_line,
+                    size: 24,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+              ),
+              PlatformAdaptivePopupMenu<EnergyUnit>(
+                key: const ValueKey('energy_unit_setting'),
+                selectedValue: unitService.energyUnit,
+                onSelected: unitService.setEnergyUnit,
+                items: [
+                  for (final unit in EnergyUnit.values)
+                    PlatformAdaptivePopupMenuItem(
+                      value: unit,
+                      label: unit.choice(l10n),
+                    ),
+                ],
+                icon: AppSettingsRow.navigation(
+                  title: l10n.energyUnit,
+                  subtitle: unitService.energyUnit.choice(l10n),
+                  leading: Icon(
+                    LucideIcons.zap,
                     size: 24,
                     color: Theme.of(context).colorScheme.primary,
                   ),

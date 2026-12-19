@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../generated/app_localizations.dart';
@@ -123,7 +125,7 @@ class MealReviewComparisonCard extends StatelessWidget {
                         const SizedBox(height: DesignConstants.spacingXS),
                         if (isAiEstimate)
                           Text(
-                            '${l10n.aiDirectEstimateLabel} · ${nutrition.kcal == 0 ? matchedFood?.calories ?? 0 : (nutrition.kcal * 100 / estimatedGrams).round()} kcal/100${isFluid ? 'ml' : 'g'}',
+                            '${l10n.aiDirectEstimateLabel} · ${context.energyUnit.format(nutrition.kcal == 0 ? matchedFood?.calories ?? 0 : nutrition.kcal * 100 / estimatedGrams)}/100${isFluid ? 'ml' : 'g'}',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.primary,
                             ),
@@ -136,25 +138,26 @@ class MealReviewComparisonCard extends StatelessWidget {
                               );
                               final baseFoodLang =
                                   BaseFoodLanguageService.resolveLanguageCode(
-                                choice: themeService.baseFoodLanguage,
-                                context: context,
-                              );
+                                    choice: themeService.baseFoodLanguage,
+                                    context: context,
+                                  );
                               final matchName =
                                   matchedFood!.source == FoodItemSource.base
-                                      ? matchedFood!.getLocalizedName(
-                                          context,
-                                          languageCode: baseFoodLang,
-                                        )
-                                      : matchedFood!.getLocalizedName(context);
+                                  ? matchedFood!.getLocalizedName(
+                                      context,
+                                      languageCode: baseFoodLang,
+                                    )
+                                  : matchedFood!.getLocalizedName(context);
                               // Only name the database entry when it differs —
                               // printing the same word twice tells the user
                               // nothing and makes the card look cluttered.
-                              final differs = matchName.trim().toLowerCase() !=
+                              final differs =
+                                  matchName.trim().toLowerCase() !=
                                   name.trim().toLowerCase();
                               return Text(
                                 differs
-                                    ? '$matchName • ${matchedFood!.calories} kcal/100g'
-                                    : '${matchedFood!.calories} kcal/100g',
+                                    ? '$matchName • ${context.energyUnit.format(matchedFood!.calories)}/100g'
+                                    : '${context.energyUnit.format(matchedFood!.calories)}/100g',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.primary,
                                 ),
@@ -218,9 +221,14 @@ class MealReviewComparisonCard extends StatelessWidget {
                               .take(2)
                               .map(
                                 (issue) => Text(
-                                  aiValidationIssueText(l10n, issue),
+                                  aiValidationIssueText(
+                                    l10n,
+                                    issue,
+                                    context.energyUnit,
+                                  ),
                                   style: theme.textTheme.bodySmall?.copyWith(
-                                    color: issue.severity ==
+                                    color:
+                                        issue.severity ==
                                             AiValidationSeverity.error
                                         ? theme.colorScheme.error
                                         : Colors.orange[800],
@@ -322,16 +330,17 @@ class MealReviewComparisonCard extends StatelessWidget {
                                               servedGrams != estimatedGrams
                                           ? '${l10n.aiMealRawEquivalent}: $estimatedGrams g'
                                           : '$estimatedGrams${isFluid ? 'ml' : 'g'}',
-                                      style:
-                                          theme.textTheme.titleSmall?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      style: theme.textTheme.titleSmall
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                     if (servedGrams != null &&
                                         servedGrams != estimatedGrams)
                                       Text(
-                                          '${l10n.aiMealServed}: $servedGrams g',
-                                          style: theme.textTheme.bodySmall),
+                                        '${l10n.aiMealServed}: $servedGrams g',
+                                        style: theme.textTheme.bodySmall,
+                                      ),
                                   ],
                                 ),
                               ),

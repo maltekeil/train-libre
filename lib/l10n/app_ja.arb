@@ -23,6 +23,14 @@
   "noTimerLabel": "タイマーなし",
   "appTitle": "Train Libre",
   "bannerText": "推奨事項 / 現在のトレーニング",
+  "energy": "エネルギー",
+  "energyUnit": "エネルギーの単位",
+  "kilocalories": "キロカロリー",
+  "kilojoules": "キロジュール",
+  "dailyEnergy": "1日のエネルギー",
+  "avgEnergy": "平均エネルギー",
+  "energyDailyLabel": "エネルギー / 日",
+  "dailyEnergyTarget": "1日のエネルギー目標",
   "calories": "カロリー",
   "water": "水分",
   "protein": "タンパク質",
@@ -379,7 +387,7 @@
       }
     }
   },
-  "foodItemSubtitle": "{brand} - {calories} kcal / 100g",
+  "foodItemSubtitle": "{brand} - {calories} {unit} / 100g",
   "@foodItemSubtitle": {
     "placeholders": {
       "brand": {
@@ -1334,8 +1342,8 @@
   "aiValidationAmbiguousDbMatch": "いくつかのローカル データベースの一致も同様に妥当であるように見えます。",
   "aiValidationStateMismatch": "AI アイテムの状態がデータベース エントリと一致しない可能性があります。",
   "aiValidationZeroNutritionMatch": "一致したデータベース エントリには、使用できる栄養データがありません。",
-  "aiValidationImplausibleFoodDensity": "マッチした食べ物は100gあたりのkcalが異常に高いです。",
-  "aiValidationMacroEnergyMismatch": "一致する食品マクロは kcal とうまく一致しません。",
+  "aiValidationImplausibleFoodDensity": "マッチした食べ物は100gあたりの{unit}が異常に高いです。",
+  "aiValidationMacroEnergyMismatch": "一致する食品マクロは {unit} とうまく一致しません。",
   "aiValidationImplausibleItemNutrition": "この量の栄養価は異常に高いです。",
   "aiValidationEmptyMeal": "AI は食事アイテムを返しませんでした。",
   "aiValidationAllItemsUnmatched": "地元の食品データベースと一致する項目はありませんでした。",
@@ -1347,12 +1355,12 @@
       }
     }
   },
-  "aiValidationZeroTotalKcal": "一致するアイテムの消費カロリーは0kcalです。",
-  "aiValidationCaptureTotalKcalExtreme": "摂取した 1 回の食事の総 kcal は信じられないほど高くなります。",
+  "aiValidationZeroTotalKcal": "一致するアイテムの消費カロリーは0{unit}です。",
+  "aiValidationCaptureTotalKcalExtreme": "摂取した 1 回の食事の総 {unit} は信じられないほど高くなります。",
   "aiValidationCaptureTotalKcalHigh": "総カロリーが異常に高い。部分を見直します。",
   "aiValidationMacroTotalExtreme": "マクロの合計は信じられないほど多くなります。",
   "aiValidationMacroTotalHigh": "マクロの合計が異常に多い。部分を見直します。",
-  "aiValidationTargetKcalMismatch": "カロリーは目標を {delta} kcal も下回っています。",
+  "aiValidationTargetKcalMismatch": "カロリーは目標を {delta} {unit} も下回っています。",
   "@aiValidationTargetKcalMismatch": {
     "placeholders": {
       "delta": {
@@ -1793,7 +1801,7 @@
   },
   "bodyNutritionCorrelationTitle": "身体と栄養のトレンド",
   "metricsWeightChange": "体重の変化",
-  "analyticsKcalPerDay": "kcal/日",
+  "analyticsKcalPerDay": "{unit}/日",
   "analyticsDaysWithWeightData": "体重が重い日々",
   "analyticsDayUnitLabel": "日",
   "analyticsPerDayLabel": "1日あたり",
@@ -2232,7 +2240,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceLine": "メンテナンスの推定値: {value} kcal",
+  "adaptiveRecommendationMaintenanceLine": "メンテナンスの推定値: {value} {unit}",
   "@adaptiveRecommendationMaintenanceLine": {
     "placeholders": {
       "value": {
@@ -2240,7 +2248,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceRangeLine": "推定範囲: {lower}～{upper} kcal",
+  "adaptiveRecommendationMaintenanceRangeLine": "推定範囲: {lower}～{upper} {unit}",
   "@adaptiveRecommendationMaintenanceRangeLine": {
     "placeholders": {
       "lower": {
@@ -2255,7 +2263,7 @@
   "adaptiveRecommendationUncertaintyHintModerate": "現時点ではおそらくメンテナンス範囲は中程度です。毎週ある程度の動きは正常です。",
   "adaptiveRecommendationUncertaintyHintWide": "おそらくメンテナンスの範囲はまだ広いです。より安定したデータを収集している間は、これは正常な現象です。",
   "adaptiveRecommendationStabilizingHint": "私たちはお客様の最近の段階にまだ適応している段階であるため、この見積もりは通常よりも変動する可能性があります。",
-  "adaptiveRecommendationCaloriesValue": "{value} kcal",
+  "adaptiveRecommendationCaloriesValue": "{value} {unit}",
   "@adaptiveRecommendationCaloriesValue": {
     "placeholders": {
       "value": {
@@ -2347,13 +2355,13 @@
   "adaptiveRecommendationWhyTitle": "この提案の理由",
   "adaptiveRecommendationWhySubtitle": "維持カロリー、データ品質、計算の詳細",
   "adaptiveRecommendationMaintenanceSourceLabel": "プロファイルの以前のログと最近のログ",
-  "adaptiveRecommendationMaintenanceUnit": "kcal/日",
+  "adaptiveRecommendationMaintenanceUnit": "{unit}/日",
   "adaptiveRecommendationMacroTargetsLabel": "推奨ターゲット",
   "adaptiveRecommendationAlreadyActive": "適用済み",
   "adaptiveRecommendationTargetChange": "現在値から {value}",
-  "adaptiveRecommendationTargetCaloriesLabel": "目標kcal",
+  "adaptiveRecommendationTargetCaloriesLabel": "目標{unit}",
   "adaptiveRecommendationDataQualityLabel": "データ品質",
-  "adaptiveRecommendationTrajectoryCorrectionLine": "軌道調整: {value} kcal/日",
+  "adaptiveRecommendationTrajectoryCorrectionLine": "軌道調整: {value} {unit}/日",
   "@adaptiveRecommendationTrajectoryCorrectionLine": {
     "placeholders": {
       "value": {
@@ -2704,7 +2712,7 @@
       }
     }
   },
-  "recommendationBannerText": "新しい目標が利用可能です ({delta} kcal)。",
+  "recommendationBannerText": "新しい目標が利用可能です ({delta} {unit})。",
   "@recommendationBannerText": {
     "placeholders": {
       "delta": {
@@ -3063,7 +3071,7 @@
   "mealDeleteUngroupTitle": "グループ化だけを解除",
   "mealDeleteUngroupBody": "{count, plural, other{写真とグループ化を削除します。{count}件の記録は個別に日記に残り、1日の合計は変わりません。}}",
   "mealDeleteAllTitle": "食事と記録をすべて削除",
-  "mealDeleteAllBody": "{count, plural, other{写真・グループ化・{count}件の記録が日記から消えます。{kcal} kcal がその日の合計から差し引かれます。}}",
+  "mealDeleteAllBody": "{count, plural, other{写真・グループ化・{count}件の記録が日記から消えます。{kcal} {unit} がその日の合計から差し引かれます。}}",
   "reanalysisTitle": "新しい結果",
   "reanalysisSubtitle": "保存する内容はあなたが決めます。",
   "reanalysisPrevious": "現在",
@@ -3407,7 +3415,7 @@
   "weeklyReviewCaloriesTitle": "1日のカロリー目標",
   "weeklyReviewCaloriesCurrent": "現在",
   "weeklyReviewCaloriesRecommended": "おすすめ",
-  "weeklyReviewCaloriesChange": "1日あたり {change} kcal",
+  "weeklyReviewCaloriesChange": "1日あたり {change} {unit}",
   "@weeklyReviewCaloriesChange": {"placeholders": {"change": {"type": "String"}}},
   "weeklyReviewCaloriesComparison": "1日 {current} → {recommended} kcal（{change}）",
   "@weeklyReviewCaloriesComparison": {"placeholders": {"current": {"type": "String"}, "recommended": {"type": "String"}, "change": {"type": "String"}}},
@@ -3583,7 +3591,7 @@
   "@workoutPlanReminderBody": {"placeholders": {"routineName": {"type": "String"}, "planName": {"type": "String"}}},
   "weeklyGoalReviewNotificationTitle": "週間レビューの準備完了",
   "weeklyGoalReviewNotificationBody": "新しい7日間の分析が栄養ハブで確認できます。",
-  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}：更新後の推奨は1日{calories} kcalです。詳しい根拠はレビューで確認できます。",
+  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}：更新後の推奨は1日{calories} {unit}です。詳しい根拠はレビューで確認できます。",
   "@weeklyGoalReviewNotificationDetailedBody": {"placeholders": {"goalTitle": {"type": "String"}, "calories": {"type": "int"}}},
   "goalTargetDateReminderTitle": "目標期日のお知らせ",
   "goalTargetDateReachedBody": "「{goalTitle}」の目標期日は本日です。",

@@ -1,3 +1,5 @@
+import '../../../util/energy_display.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -356,7 +358,7 @@ class _MealScreenState extends State<MealScreen> {
                                 subtitle: [
                                   if (_previewServingCount case final servings?
                                       when servings > 0)
-                                    '${(_totalKcal * displayScale).round()} ${l10n.unit_kcal} ${l10n.mealTotalNutrientsLabel}',
+                                    '${context.energyUnit.format(_totalKcal * displayScale)} ${l10n.mealTotalNutrientsLabel}',
                                   if (_previewWeightBasis == 'cooked' &&
                                       _previewCookedWeight != null &&
                                       _previewCookedWeight! > 0)
@@ -397,10 +399,14 @@ class _MealScreenState extends State<MealScreen> {
                           return NutritionMetricGrid(
                             metrics: [
                               NutritionMetric(
-                                l10n.calories,
-                                hasValues ? _totalKcal * scale : null,
+                                context.energyUnit.title(l10n),
+                                hasValues
+                                    ? context.energyUnit.display(
+                                        _totalKcal * scale,
+                                      )
+                                    : null,
                                 null,
-                                'kcal',
+                                context.energyUnit.symbol,
                                 colors?.calories ?? Colors.orange,
                                 decimals: 0,
                               ),
@@ -1066,7 +1072,7 @@ class _RecipePreviewEditorState extends State<_RecipePreviewEditor> {
         ),
         const SizedBox(height: DesignConstants.spacingS),
         Text(
-          '${(widget.totalCalories * _scale).round()} ${l10n.unit_kcal} ${l10n.mealTotalNutrientsLabel}',
+          '${context.energyUnit.format(widget.totalCalories * _scale)} ${l10n.mealTotalNutrientsLabel}',
         ),
         const SizedBox(height: DesignConstants.spacingL),
         Row(
@@ -1170,7 +1176,7 @@ class _IngredientCard extends StatelessWidget {
       );
 
       final trailingView = Text(
-        fi == null ? '–' : '$kcal ${l10n.unit_kcal}',
+        fi == null ? '–' : context.energyUnit.format(kcal),
         style: theme.textTheme.labelLarge?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
           fontWeight: FontWeight.w700,
@@ -1235,7 +1241,7 @@ class _IngredientCard extends StatelessWidget {
                         )
                       : AppMetadataRow(
                           items: [
-                            if (editMode) '$kcal ${l10n.unit_kcal}',
+                            if (editMode) context.energyUnit.format(kcal),
                             if (!editMode) '${qty.toInt()}$unit',
                             '${p.toStringAsFixed(1)}g P',
                             '${c.toStringAsFixed(1)}g C',

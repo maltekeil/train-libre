@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'dart:collection';
 import 'dart:math' as math;
 
@@ -92,6 +94,7 @@ class _BodyNutritionNormalizedTrendChartState
       for (final day in widget.incompleteNutritionDays)
         DateTime.utc(day.year, day.month, day.day),
     };
+    final energy = context.energyUnit;
     final calorieSeries = widget.calorieSeries
         .where((point) {
           final day = point.day;
@@ -102,6 +105,12 @@ class _BodyNutritionNormalizedTrendChartState
                 DateTime.utc(day.year, day.month, day.day),
               );
         })
+        .map(
+          (point) => DailyValuePoint(
+            day: point.day,
+            value: energy.display(point.value),
+          ),
+        )
         .toList(growable: false);
 
     final locale = Localizations.localeOf(context).toString();
@@ -141,9 +150,9 @@ class _BodyNutritionNormalizedTrendChartState
     );
     final calorieScale = _SeriesScale.fromSeries(
       calorieSeries,
-      unit: 'kcal',
+      unit: energy.symbol,
       fractionDigits: 0,
-      minVariance: 200.0,
+      minVariance: energy.display(200),
       locale: locale,
     );
 
@@ -177,7 +186,9 @@ class _BodyNutritionNormalizedTrendChartState
         ),
       if (caloriePoints.isNotEmpty)
         _ChartSeries(
-          label: l10n.analyticsCaloriesTrendLabel,
+          label: energy.isKilojoules
+              ? '${l10n.energy} (kJ)'
+              : l10n.analyticsCaloriesTrendLabel,
           color: const Color(0xFFF97316),
           scale: calorieScale,
           points: caloriePoints,

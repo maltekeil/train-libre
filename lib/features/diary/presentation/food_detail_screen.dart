@@ -1,3 +1,5 @@
+import '../../../util/energy_display.dart';
+
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
@@ -965,10 +967,12 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
       NutritionMetricGrid(
         metrics: [
           NutritionMetric(
-            l10n.calories,
-            calories.value,
+            context.energyUnit.title(l10n),
+            calories.value == null
+                ? null
+                : context.energyUnit.display(calories.value!),
             calories.marker,
-            'kcal',
+            context.energyUnit.symbol,
             macroColors?.calories ?? Colors.orange,
             decimals: 0,
           ),

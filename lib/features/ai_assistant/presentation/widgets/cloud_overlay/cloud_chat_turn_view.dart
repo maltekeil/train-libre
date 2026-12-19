@@ -1,3 +1,5 @@
+import '../../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:intl/intl.dart';
@@ -691,7 +693,7 @@ class CloudChatTurnView extends StatelessWidget {
     }
     if (type == 'recipe') {
       final values = [
-        if (row['kcal'] != null) '${row['kcal']} kcal',
+        if (row['kcal'] is num) context.energyUnit.format(row['kcal'] as num),
         if (row['protein'] != null) '${row['protein']} g protein',
         if (row['carbs'] != null) '${row['carbs']} g carbs',
         if (row['fat'] != null) '${row['fat']} g fat',
@@ -707,7 +709,7 @@ class CloudChatTurnView extends StatelessWidget {
       final calories = (protein * 4 + carbs * 4 + fat * 9).round();
       String formatAmount(double value) => value.toStringAsFixed(1);
       final main =
-          '$calories kcal · P ${formatAmount(protein)} g · ${isDe ? 'KH' : 'C'} ${formatAmount(carbs)} g · F ${formatAmount(fat)} g';
+          '${context.energyUnit.format(calories)} · P ${formatAmount(protein)} g · ${isDe ? 'KH' : 'C'} ${formatAmount(carbs)} g · F ${formatAmount(fat)} g';
       final extras = [
         if (row['sugar'] is num)
           '${isDe ? 'Zucker' : 'Sugar'} ${formatAmount((row['sugar'] as num).toDouble() * factor)} g',

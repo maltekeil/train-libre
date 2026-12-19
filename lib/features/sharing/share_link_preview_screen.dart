@@ -1,3 +1,5 @@
+import '../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
@@ -149,7 +151,7 @@ class _ShareLinkPreviewScreenState extends State<ShareLinkPreviewScreen> {
     });
     final portions = payload.data['portions'] as int? ?? 1;
     final macros =
-        '${total('kcal').round()} kcal · '
+        '${context.energyUnit.format(total('kcal'))} · '
         '${total('protein').round()} g ${l10n.protein} · '
         '${total('carbs').round()} g ${l10n.carbs} · '
         '${total('fat').round()} g ${l10n.fat}';
@@ -188,7 +190,8 @@ class _ShareLinkPreviewScreenState extends State<ShareLinkPreviewScreen> {
     if (payload.type == 'workout') {
       return (payload.data['sets'] as List).map((raw) {
         final set = raw as Map;
-        final rpe = set['rpe'] as num? ??
+        final rpe =
+            set['rpe'] as num? ??
             (set['rir'] is num ? 10 - (set['rir'] as num) : null);
         return '${set['exercise_name']} · ${set['weight_kg'] ?? '–'} kg × ${set['reps'] ?? '–'} · RPE ${rpe ?? '–'}';
       }).toList();

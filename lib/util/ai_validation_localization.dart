@@ -1,7 +1,12 @@
+import '../services/energy_unit.dart';
 import '../generated/app_localizations.dart';
 import '../services/ai_meal_validation.dart';
 
-String aiValidationIssueText(AppLocalizations l10n, AiValidationIssue issue) {
+String aiValidationIssueText(
+  AppLocalizations l10n,
+  AiValidationIssue issue, [
+  EnergyUnit energy = EnergyUnit.kcal,
+]) {
   switch (issue.code) {
     case 'empty_item_name':
       return l10n.aiValidationEmptyItemName;
@@ -32,9 +37,9 @@ String aiValidationIssueText(AppLocalizations l10n, AiValidationIssue issue) {
     case 'zero_nutrition_match':
       return l10n.aiValidationZeroNutritionMatch;
     case 'implausible_food_density':
-      return l10n.aiValidationImplausibleFoodDensity;
+      return l10n.aiValidationImplausibleFoodDensity(energy.symbol);
     case 'macro_energy_mismatch':
-      return l10n.aiValidationMacroEnergyMismatch;
+      return l10n.aiValidationMacroEnergyMismatch(energy.symbol);
     case 'implausible_item_nutrition':
       return l10n.aiValidationImplausibleItemNutrition;
     case 'empty_meal':
@@ -46,18 +51,19 @@ String aiValidationIssueText(AppLocalizations l10n, AiValidationIssue issue) {
         issue.parameters['count'] as int? ?? 0,
       );
     case 'zero_total_kcal':
-      return l10n.aiValidationZeroTotalKcal;
+      return l10n.aiValidationZeroTotalKcal(energy.symbol);
     case 'capture_total_kcal_extreme':
-      return l10n.aiValidationCaptureTotalKcalExtreme;
+      return l10n.aiValidationCaptureTotalKcalExtreme(energy.symbol);
     case 'capture_total_kcal_high':
-      return l10n.aiValidationCaptureTotalKcalHigh;
+      return l10n.aiValidationCaptureTotalKcalHigh(energy.symbol);
     case 'macro_total_extreme':
       return l10n.aiValidationMacroTotalExtreme;
     case 'macro_total_high':
       return l10n.aiValidationMacroTotalHigh;
     case 'target_kcal_mismatch':
       return l10n.aiValidationTargetKcalMismatch(
-        issue.parameters['delta'] as int? ?? 0,
+        energy.rounded(issue.parameters['delta'] as int? ?? 0),
+        energy.symbol,
       );
     case 'target_protein_mismatch':
       return l10n.aiValidationTargetProteinMismatch(

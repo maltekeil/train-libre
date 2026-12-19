@@ -1,3 +1,4 @@
+import '../../../util/energy_display.dart';
 import 'dart:io';
 import 'dart:convert';
 import 'dart:ui' as ui;
@@ -1676,7 +1677,7 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        '${_isMatching && _validation == null && _totalKcal == 0 ? 550 : _totalKcal} kcal',
+                        context.energyUnit.format(_isMatching && _validation == null && _totalKcal == 0 ? 550 : _totalKcal),
                         style: TextStyle(
                           fontFamily: 'Inter',
                           fontWeight: FontWeight.w800,

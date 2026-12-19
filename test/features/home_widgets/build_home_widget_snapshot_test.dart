@@ -12,6 +12,7 @@ import 'package:train_libre/features/workout/domain/models/set_log.dart';
 import 'package:train_libre/features/workout/domain/models/workout_log.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/generated/app_localizations_de.dart';
+import 'package:train_libre/services/energy_unit.dart';
 import 'package:train_libre/services/unit_service.dart';
 import 'package:train_libre/util/design_constants.dart';
 import 'package:train_libre/util/l10n_ext.dart';
@@ -66,6 +67,21 @@ void main() {
 
   HomeWidgetTile tileOf(HomeWidgetSnapshot s, String slot) =>
       s.tiles.firstWhere((t) => t.slot == slot);
+
+  test(
+    'energy tile scales both intake and target and preserves macros',
+    () async {
+      await metricUnits.reload();
+      await metricUnits.setEnergyUnit(EnergyUnit.kJ);
+      final snapshot = build();
+      final energy = tileOf(snapshot, HomeWidgetSlot.calories);
+      expect(energy.label, 'Energie');
+      expect(energy.unit, 'kJ');
+      expect(energy.value, closeTo(1234 * 4.184, 0.001));
+      expect(energy.target, 8368);
+      expect(tileOf(snapshot, HomeWidgetSlot.protein).value, 98);
+    },
+  );
 
   group('logical day key', () {
     test('before 03:00 reports the previous day, matching the diary', () {

@@ -23,6 +23,14 @@
   "noTimerLabel": "No Timer",
   "appTitle": "Train Libre",
   "bannerText": "Recommendation / Current Workout",
+  "energy": "Energy",
+  "energyUnit": "Energy unit",
+  "kilocalories": "Kilocalories",
+  "kilojoules": "Kilojoules",
+  "dailyEnergy": "Daily energy",
+  "avgEnergy": "Average energy",
+  "energyDailyLabel": "Energy / day",
+  "dailyEnergyTarget": "Daily energy target",
   "calories": "Calories",
   "water": "Water",
   "protein": "Protein",
@@ -378,7 +386,7 @@
       }
     }
   },
-  "foodItemSubtitle": "{brand} - {calories} kcal / 100g",
+  "foodItemSubtitle": "{brand} - {calories} {unit} / 100g",
   "@foodItemSubtitle": {
     "placeholders": {
       "brand": {
@@ -1340,8 +1348,8 @@
   "aiValidationAmbiguousDbMatch": "Several local database matches look similarly plausible.",
   "aiValidationStateMismatch": "The AI item state may not match the database entry.",
   "aiValidationZeroNutritionMatch": "The matched database entry has no usable nutrition data.",
-  "aiValidationImplausibleFoodDensity": "Matched food has unusually high kcal per 100g.",
-  "aiValidationMacroEnergyMismatch": "Matched food macros do not align well with kcal.",
+  "aiValidationImplausibleFoodDensity": "Matched food has unusually high {unit} per 100g.",
+  "aiValidationMacroEnergyMismatch": "Matched food macros do not align well with {unit}.",
   "aiValidationImplausibleItemNutrition": "Nutrition for this quantity is unusually high.",
   "aiValidationEmptyMeal": "The AI returned no meal items.",
   "aiValidationAllItemsUnmatched": "No item could be matched to the local food database.",
@@ -1353,12 +1361,12 @@
       }
     }
   },
-  "aiValidationZeroTotalKcal": "Matched items produce 0 kcal.",
-  "aiValidationCaptureTotalKcalExtreme": "Total kcal is implausibly high for one captured meal.",
-  "aiValidationCaptureTotalKcalHigh": "Total kcal is unusually high; review portions.",
+  "aiValidationZeroTotalKcal": "Matched items produce 0 {unit}.",
+  "aiValidationCaptureTotalKcalExtreme": "Total {unit} is implausibly high for one captured meal.",
+  "aiValidationCaptureTotalKcalHigh": "Total {unit} is unusually high; review portions.",
   "aiValidationMacroTotalExtreme": "Total macros are implausibly high.",
   "aiValidationMacroTotalHigh": "Total macros are unusually high; review portions.",
-  "aiValidationTargetKcalMismatch": "Calories miss the target by {delta} kcal.",
+  "aiValidationTargetKcalMismatch": "Calories miss the target by {delta} {unit}.",
   "@aiValidationTargetKcalMismatch": {
     "placeholders": {
       "delta": {
@@ -1799,7 +1807,7 @@
   },
   "bodyNutritionCorrelationTitle": "Body & Nutrition Trends",
   "metricsWeightChange": "Weight Change",
-  "analyticsKcalPerDay": "kcal/day",
+  "analyticsKcalPerDay": "{unit}/day",
   "analyticsDaysWithWeightData": "days with weight",
   "analyticsDayUnitLabel": "days",
   "analyticsPerDayLabel": "per day",
@@ -2238,7 +2246,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceLine": "Maintenance estimate: {value} kcal",
+  "adaptiveRecommendationMaintenanceLine": "Maintenance estimate: {value} {unit}",
   "@adaptiveRecommendationMaintenanceLine": {
     "placeholders": {
       "value": {
@@ -2246,7 +2254,7 @@
       }
     }
   },
-  "adaptiveRecommendationMaintenanceRangeLine": "Likely range: {lower}-{upper} kcal",
+  "adaptiveRecommendationMaintenanceRangeLine": "Likely range: {lower}-{upper} {unit}",
   "@adaptiveRecommendationMaintenanceRangeLine": {
     "placeholders": {
       "lower": {
@@ -2261,7 +2269,7 @@
   "adaptiveRecommendationUncertaintyHintModerate": "Your likely maintenance range is moderate right now. Some movement week to week is normal.",
   "adaptiveRecommendationUncertaintyHintWide": "Your likely maintenance range is still wide. This is normal while we gather more steady data.",
   "adaptiveRecommendationStabilizingHint": "We are still adapting to your recent phase, so this estimate can move more than usual.",
-  "adaptiveRecommendationCaloriesValue": "{value} kcal",
+  "adaptiveRecommendationCaloriesValue": "{value} {unit}",
   "@adaptiveRecommendationCaloriesValue": {
     "placeholders": {
       "value": {
@@ -2353,14 +2361,14 @@
   "adaptiveRecommendationWhyTitle": "Why this recommendation?",
   "adaptiveRecommendationWhySubtitle": "Maintenance estimate, data quality and calculation details",
   "adaptiveRecommendationMaintenanceSourceLabel": "Profile prior + recent logs",
-  "adaptiveRecommendationMaintenanceUnit": "kcal/day",
+  "adaptiveRecommendationMaintenanceUnit": "{unit}/day",
   "adaptiveRecommendationMacroTargetsLabel": "Recommended targets",
   "adaptiveRecommendationAlreadyActive": "Already active",
   "adaptiveRecommendationTargetChange": "{value} from current",
   "@adaptiveRecommendationTargetChange": {"placeholders": {"value": {"type": "String"}}},
-  "adaptiveRecommendationTargetCaloriesLabel": "Target kcal",
+  "adaptiveRecommendationTargetCaloriesLabel": "Target {unit}",
   "adaptiveRecommendationDataQualityLabel": "Data quality",
-  "adaptiveRecommendationTrajectoryCorrectionLine": "Trajectory adjustment: {value} kcal/day",
+  "adaptiveRecommendationTrajectoryCorrectionLine": "Trajectory adjustment: {value} {unit}/day",
   "@adaptiveRecommendationTrajectoryCorrectionLine": {
     "placeholders": {
       "value": {
@@ -2710,7 +2718,7 @@
       }
     }
   },
-  "recommendationBannerText": "New targets available ({delta} kcal).",
+  "recommendationBannerText": "New targets available ({delta} {unit}).",
   "@recommendationBannerText": {
     "placeholders": {
       "delta": {
@@ -3240,7 +3248,7 @@
     }
   },
   "mealDeleteAllTitle": "Delete the meal and its entries",
-  "mealDeleteAllBody": "{count, plural, =1{The photo, the grouping and the entry disappear from the diary. {kcal} kcal are removed from your day.} other{The photo, the grouping and all {count} entries disappear from the diary. {kcal} kcal are removed from your day.}}",
+  "mealDeleteAllBody": "{count, plural, =1{The photo, the grouping and the entry disappear from the diary. {kcal} {unit} are removed from your day.} other{The photo, the grouping and all {count} entries disappear from the diary. {kcal} {unit} are removed from your day.}}",
   "@mealDeleteAllBody": {
     "placeholders": {
       "count": {
@@ -3656,7 +3664,7 @@
   "weeklyReviewCaloriesTitle": "Daily calorie target",
   "weeklyReviewCaloriesCurrent": "Current",
   "weeklyReviewCaloriesRecommended": "Recommended",
-  "weeklyReviewCaloriesChange": "{change} kcal/day",
+  "weeklyReviewCaloriesChange": "{change} {unit}/day",
   "@weeklyReviewCaloriesChange": {"placeholders": {"change": {"type": "String"}}},
   "weeklyReviewCaloriesComparison": "{current} → {recommended} kcal/day ({change})",
   "@weeklyReviewCaloriesComparison": {"placeholders": {"current": {"type": "String"}, "recommended": {"type": "String"}, "change": {"type": "String"}}},
@@ -3820,7 +3828,7 @@
   "@workoutPlanReminderBody": {"placeholders": {"routineName": {"type": "String"}, "planName": {"type": "String"}}},
   "weeklyGoalReviewNotificationTitle": "Weekly review ready",
   "weeklyGoalReviewNotificationBody": "Your new 7-day review is available in the Nutrition Hub.",
-  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}: your updated recommendation is {calories} kcal per day. Open the review for the full reasoning.",
+  "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}: your updated recommendation is {calories} {unit} per day. Open the review for the full reasoning.",
   "@weeklyGoalReviewNotificationDetailedBody": {"placeholders": {"goalTitle": {"type": "String"}, "calories": {"type": "int"}}},
   "goalTargetDateReminderTitle": "Goal target date",
   "goalTargetDateReachedBody": "Your target date for '{goalTitle}' is today.",

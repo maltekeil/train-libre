@@ -679,7 +679,9 @@ void main() {
 
     expect(find.textContaining('5938'), findsNothing);
     expect(
-      find.text(l10n.adaptiveRecommendationTrajectoryCorrectionLine('+80')),
+      find.text(
+        l10n.adaptiveRecommendationTrajectoryCorrectionLine('+80', 'kcal'),
+      ),
       findsOneWidget,
     );
     expect(

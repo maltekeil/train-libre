@@ -1,3 +1,4 @@
+import '../../../util/energy_display.dart';
 import '../../statistics/domain/timeframe_block.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -90,7 +91,8 @@ class _BodyNutritionCorrelationScreenState
     final loadEpoch = ++_loadEpoch;
     setState(() => _isLoading = true);
     try {
-      final loader = widget.analyticsLoader ?? BodyNutritionAnalyticsUtils.build;
+      final loader =
+          widget.analyticsLoader ?? BodyNutritionAnalyticsUtils.build;
       final analytics = await loader(
         selectedBlockType: _activeBlock,
         anchorDate: _anchorDate,
@@ -273,9 +275,7 @@ class _BodyNutritionCorrelationScreenState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                bodyContent,
-              ],
+              children: [bodyContent],
             ),
           ),
           if (_isLoading)
@@ -325,7 +325,7 @@ class _BodyNutritionCorrelationScreenState
           );
     final avgCalories = data.loggedCalorieDays <= 0
         ? '-'
-        : '${data.avgDailyCalories.round()} ${l10n.analyticsKcalPerDay}';
+        : '${context.energyUnit.rounded(data.avgDailyCalories)} ${l10n.analyticsKcalPerDay(context.energyUnit.symbol)}';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -348,7 +348,9 @@ class _BodyNutritionCorrelationScreenState
                 value: weightRateValue,
               ),
               ValueSummaryCard(
-                label: l10n.metricsAvgCalories,
+                label: context.energyUnit.isKilojoules
+                    ? l10n.avgEnergy
+                    : l10n.metricsAvgCalories,
                 value: avgCalories,
               ),
               ValueSummaryCard(
@@ -360,7 +362,9 @@ class _BodyNutritionCorrelationScreenState
                     ),
               ),
               ValueSummaryCard(
-                label: l10n.analyticsCaloriesTrendLabel,
+                label: context.energyUnit.isKilojoules
+                    ? '${l10n.energy} (kJ)'
+                    : l10n.analyticsCaloriesTrendLabel,
                 value:
                     StatisticsPresentationFormatter.bodyNutritionTrendDirectionLabel(
                       l10n,
@@ -429,7 +433,9 @@ class _BodyNutritionCorrelationScreenState
             ),
             _legendDot(
               color: const Color(0xFFF97316),
-              label: l10n.analyticsCaloriesTrendLabel,
+              label: context.energyUnit.isKilojoules
+                  ? '${l10n.energy} (kJ)'
+                  : l10n.analyticsCaloriesTrendLabel,
               shape: BoxShape.rectangle,
             ),
           ],

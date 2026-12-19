@@ -1,5 +1,7 @@
 // lib/features/profile/presentation/widgets/adaptive_review_card.dart
 
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:intl/intl.dart';
@@ -211,7 +213,7 @@ class AdaptiveReviewCard extends StatelessWidget {
                         label: l10n.weeklyReviewCaloriesCurrent,
                         value: currentCalories == null
                             ? '—'
-                            : '${numberFormat.format(currentCalories)} kcal',
+                            : '${numberFormat.format(context.energyUnit.rounded(currentCalories))} ${context.energyUnit.symbol}',
                         useSecondarySurface: true,
                         disableShadow: true,
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -223,11 +225,12 @@ class AdaptiveReviewCard extends StatelessWidget {
                         label: l10n.weeklyReviewCaloriesRecommended,
                         value: recommendedCalories == null
                             ? '—'
-                            : '${numberFormat.format(recommendedCalories)} kcal',
+                            : '${numberFormat.format(context.energyUnit.rounded(recommendedCalories))} ${context.energyUnit.symbol}',
                         subtitle: signedDelta == null
                             ? null
                             : l10n.weeklyReviewCaloriesChange(
-                                '${signedDelta > 0 ? '+' : ''}${numberFormat.format(signedDelta)}',
+                                '${signedDelta > 0 ? '+' : ''}${numberFormat.format(context.energyUnit.rounded(signedDelta))}',
+                                context.energyUnit.symbol,
                               ),
                         valueColor: theme.colorScheme.primary,
                         borderColor: theme.colorScheme.primary,

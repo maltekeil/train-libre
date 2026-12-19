@@ -1,3 +1,4 @@
+import '../../../services/unit_service.dart';
 import '../../../util/glass_preferences.dart';
 
 import 'dart:async';
@@ -284,6 +285,7 @@ class _MainScreenState extends State<MainScreen>
   }
 
   Timer? _widgetRefreshTimer;
+  UnitService? _observedUnits;
 
   /// Keeps widgets from going stale during a long foreground session where
   /// the user never leaves and never logs anything (e.g. just watching
@@ -311,6 +313,12 @@ class _MainScreenState extends State<MainScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final units = context.read<UnitService?>();
+    if (!identical(_observedUnits, units)) {
+      _observedUnits?.removeListener(refreshHomeWidgets);
+      _observedUnits = units;
+      units?.addListener(refreshHomeWidgets);
+    }
     final nextThemeService = Provider.of<ThemeService>(context, listen: false);
     if (!identical(_observedThemeService, nextThemeService)) {
       _observedThemeService?.removeListener(_handleAiChatAvailabilityChanged);
@@ -348,6 +356,7 @@ class _MainScreenState extends State<MainScreen>
 
   @override
   void dispose() {
+    _observedUnits?.removeListener(refreshHomeWidgets);
     _observedThemeService?.removeListener(_handleAiChatAvailabilityChanged);
     _pendingQuickChatOpen?.cancel();
     AiGlobalCloudPresentation.isAddMenuOpen.value = false;

@@ -1,5 +1,7 @@
 // lib/features/analytics/presentation/widgets/macro_section_card.dart
 
+import '../../../../util/energy_display.dart';
+
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -76,8 +78,7 @@ class _MacroSectionCardState extends State<MacroSectionCard> {
             );
       final summary = await widget.adapter.fetchSummary(range: bounds);
       if (!mounted || generation != _loadGeneration) return;
-      final resolvedSummary =
-          widget.activeBlockType == TimeframeBlock.maxBlock
+      final resolvedSummary = widget.activeBlockType == TimeframeBlock.maxBlock
           ? summary.trimmedToFirstTracked()
           : summary;
       setState(() {
@@ -264,7 +265,9 @@ class _MacroSectionCardState extends State<MacroSectionCard> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              avgKcal > 0 ? '$avgKcal kcal' : '-- kcal',
+              avgKcal > 0
+                  ? context.energyUnit.format(avgKcal)
+                  : '-- ${context.energyUnit.symbol}',
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),

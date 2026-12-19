@@ -1,5 +1,6 @@
 // lib/features/analytics/presentation/widgets/macro_history_stacked_bar_chart.dart
 
+import '../../../../util/energy_display.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -305,7 +306,7 @@ class _MacroHistoryStackedBarChartState
                     right: 0,
                     top: 0,
                     child: Text(
-                      '$gridCeiling',
+                      context.energyUnit.rounded(gridCeiling).toString(),
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: theme.colorScheme.onSurface.withValues(
                           alpha: 0.4,
@@ -318,7 +319,7 @@ class _MacroHistoryStackedBarChartState
                     right: 0,
                     top: (widget.chartHeight - 24) / 2,
                     child: Text(
-                      '$midKcal',
+                      context.energyUnit.rounded(midKcal).toString(),
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: theme.colorScheme.onSurface.withValues(
                           alpha: 0.4,

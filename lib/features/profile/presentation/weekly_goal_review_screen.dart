@@ -1,3 +1,5 @@
+import '../../../util/energy_display.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -719,7 +721,11 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
           ),
         ],
         const SizedBox(height: DesignConstants.spacingL),
-        AppSectionHeader(title: l10n.weeklyReviewCaloriesTitle),
+        AppSectionHeader(
+          title: context.energyUnit.isKilojoules
+              ? l10n.dailyEnergyTarget
+              : l10n.weeklyReviewCaloriesTitle,
+        ),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -729,7 +735,7 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
                   label: l10n.weeklyReviewCaloriesCurrent,
                   value: currentCalories == null
                       ? '—'
-                      : '${numberFormat.format(currentCalories)} kcal',
+                      : '${numberFormat.format(context.energyUnit.rounded(currentCalories))} ${context.energyUnit.symbol}',
                   mainAxisAlignment: MainAxisAlignment.start,
                 ),
               ),
@@ -739,10 +745,11 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
                   label: l10n.weeklyReviewCaloriesRecommended,
                   value: recommendedCalories == null
                       ? '—'
-                      : '${numberFormat.format(recommendedCalories)} kcal',
+                      : '${numberFormat.format(context.energyUnit.rounded(recommendedCalories))} ${context.energyUnit.symbol}',
                   subtitle: isCalorieChanged
                       ? l10n.weeklyReviewCaloriesChange(
-                          '${signedDelta! > 0 ? '+' : ''}${numberFormat.format(signedDelta)}',
+                          '${signedDelta! > 0 ? '+' : ''}${numberFormat.format(context.energyUnit.rounded(signedDelta))}',
+                          context.energyUnit.symbol,
                         )
                       : (recommendedCalories != null
                             ? l10n.weeklyReviewRateNoChange
@@ -1072,7 +1079,7 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
               _buildValueRow(
                 context,
                 l10n.reviewEstimatedTDEELabel,
-                '${review!.tdeeEstimate!.round()} kcal',
+                context.energyUnit.format(review!.tdeeEstimate!),
               ),
             ],
             const SizedBox(height: DesignConstants.spacingL),
@@ -1138,7 +1145,9 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
       child: Row(
         children: [
           Icon(
-            isMet ? LucideIcons.circle_check : LucideIcons.circle_exclamation_point,
+            isMet
+                ? LucideIcons.circle_check
+                : LucideIcons.circle_exclamation_point,
             color: isMet ? Colors.green : Colors.orange,
             size: 16,
           ),

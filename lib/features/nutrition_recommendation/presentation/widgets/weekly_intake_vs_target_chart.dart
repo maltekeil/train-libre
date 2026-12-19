@@ -1,5 +1,7 @@
 // lib/features/nutrition_recommendation/presentation/widgets/weekly_intake_vs_target_chart.dart
 
+import '../../../../util/energy_display.dart';
+
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -194,7 +196,9 @@ class WeeklyIntakeVsTargetChart extends StatelessWidget {
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              calories > 0 ? '$calories' : '--',
+              calories > 0
+                  ? context.energyUnit.rounded(calories).toString()
+                  : '--',
               maxLines: 1,
               textAlign: TextAlign.center,
               style: theme.textTheme.labelSmall?.copyWith(

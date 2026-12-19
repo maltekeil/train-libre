@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../util/design_constants.dart';
@@ -38,7 +40,11 @@ class FoodItemSearchTile extends StatelessWidget {
         ? item.getLocalizedName(context, languageCode: baseFoodLang)
         : item.getLocalizedName(context);
     final calories = l10n
-        .foodItemSubtitle('', item.calories)
+        .foodItemSubtitle(
+          '',
+          context.energyUnit.rounded(item.calories),
+          context.energyUnit.symbol,
+        )
         .replaceFirst(RegExp(r'^.*?-\s*'), '');
     final hasBrand =
         item.brand.isNotEmpty &&
@@ -90,11 +96,7 @@ class FoodItemSearchTile extends StatelessWidget {
         ),
         trailing: IconButton(
           tooltip: l10n.add_button,
-          icon: Icon(
-            LucideIcons.plus,
-            color: colorScheme.primary,
-            size: 28,
-          ),
+          icon: Icon(LucideIcons.plus, color: colorScheme.primary, size: 28),
           onPressed: onAdd,
         ),
         onTap: onTap,

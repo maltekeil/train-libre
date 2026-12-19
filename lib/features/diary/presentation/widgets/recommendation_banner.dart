@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -189,7 +191,9 @@ class _RecommendationBannerState extends State<RecommendationBanner>
     final accent = theme.colorScheme.primary;
 
     // Calculate delta and format with prefix sign
-    final delta = _recommendedCalories - widget.currentCalories;
+    final delta = context.energyUnit.rounded(
+      _recommendedCalories - widget.currentCalories,
+    );
     final deltaStr = delta > 0 ? '+$delta' : '$delta';
 
     return SizeTransition(
@@ -228,7 +232,10 @@ class _RecommendationBannerState extends State<RecommendationBanner>
                   const SizedBox(width: DesignConstants.spacingM),
                   Expanded(
                     child: Text(
-                      l10n.recommendationBannerText(deltaStr),
+                      l10n.recommendationBannerText(
+                        deltaStr,
+                        context.energyUnit.symbol,
+                      ),
                       style: TextStyle(
                         fontSize: 14.0,
                         fontWeight: FontWeight.w500,

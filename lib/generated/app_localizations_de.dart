@@ -62,6 +62,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bannerText => 'Empfehlung / Aktuelles Workout';
 
   @override
+  String get energy => 'Energie';
+
+  @override
+  String get energyUnit => 'Energieeinheit';
+
+  @override
+  String get kilocalories => 'Kilokalorien';
+
+  @override
+  String get kilojoules => 'Kilojoule';
+
+  @override
+  String get dailyEnergy => 'Tagesenergie';
+
+  @override
+  String get avgEnergy => 'Ø Energie';
+
+  @override
+  String get energyDailyLabel => 'Energie / Tag';
+
+  @override
+  String get dailyEnergyTarget => 'Tägliches Energieziel';
+
+  @override
   String get calories => 'Kalorien';
 
   @override
@@ -1120,8 +1144,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String foodItemSubtitle(String brand, int calories) {
-    return '$brand - $calories kcal / 100g';
+  String foodItemSubtitle(String brand, int calories, Object unit) {
+    return '$brand - $calories $unit / 100g';
   }
 
   @override
@@ -3409,12 +3433,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der zugeordnete Datenbankeintrag enthält keine nutzbaren Nährwertdaten.';
 
   @override
-  String get aiValidationImplausibleFoodDensity =>
-      'Das zugeordnete Lebensmittel hat ungewöhnlich viele kcal pro 100 g.';
+  String aiValidationImplausibleFoodDensity(Object unit) {
+    return 'Das zugeordnete Lebensmittel hat ungewöhnlich viele $unit pro 100 g.';
+  }
 
   @override
-  String get aiValidationMacroEnergyMismatch =>
-      'Die Makros des zugeordneten Lebensmittels passen nicht gut zu den kcal.';
+  String aiValidationMacroEnergyMismatch(Object unit) {
+    return 'Die Makros des zugeordneten Lebensmittels passen nicht gut zu den $unit.';
+  }
 
   @override
   String get aiValidationImplausibleItemNutrition =>
@@ -3441,16 +3467,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get aiValidationZeroTotalKcal =>
-      'Die zugeordneten Elemente ergeben 0 kcal.';
+  String aiValidationZeroTotalKcal(Object unit) {
+    return 'Die zugeordneten Elemente ergeben 0 $unit.';
+  }
 
   @override
-  String get aiValidationCaptureTotalKcalExtreme =>
-      'Die Gesamt-kcal sind für eine erfasste Mahlzeit unrealistisch hoch.';
+  String aiValidationCaptureTotalKcalExtreme(Object unit) {
+    return 'Die Gesamt-$unit sind für eine erfasste Mahlzeit unrealistisch hoch.';
+  }
 
   @override
-  String get aiValidationCaptureTotalKcalHigh =>
-      'Die Gesamt-kcal sind ungewöhnlich hoch; bitte die Portionen prüfen.';
+  String aiValidationCaptureTotalKcalHigh(Object unit) {
+    return 'Die Gesamt-$unit sind ungewöhnlich hoch; bitte die Portionen prüfen.';
+  }
 
   @override
   String get aiValidationMacroTotalExtreme =>
@@ -3461,8 +3490,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Gesamt-Makros sind ungewöhnlich hoch; bitte die Portionen prüfen.';
 
   @override
-  String aiValidationTargetKcalMismatch(int delta) {
-    return 'Die Kalorien weichen um $delta kcal vom Ziel ab.';
+  String aiValidationTargetKcalMismatch(int delta, Object unit) {
+    return 'Die Kalorien weichen um $delta $unit vom Ziel ab.';
   }
 
   @override
@@ -4302,7 +4331,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get metricsWeightChange => 'Gewichtsänderung';
 
   @override
-  String get analyticsKcalPerDay => 'kcal/Tag';
+  String analyticsKcalPerDay(Object unit) {
+    return '$unit/Tag';
+  }
 
   @override
   String get analyticsDaysWithWeightData => 'Tage mit Gewicht';
@@ -5231,13 +5262,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String adaptiveRecommendationMaintenanceLine(int value) {
-    return 'Erhaltungsschätzung: $value kcal';
+  String adaptiveRecommendationMaintenanceLine(int value, Object unit) {
+    return 'Erhaltungsschätzung: $value $unit';
   }
 
   @override
-  String adaptiveRecommendationMaintenanceRangeLine(int lower, int upper) {
-    return 'Wahrscheinlicher Bereich: $lower-$upper kcal';
+  String adaptiveRecommendationMaintenanceRangeLine(
+    int lower,
+    int upper,
+    Object unit,
+  ) {
+    return 'Wahrscheinlicher Bereich: $lower-$upper $unit';
   }
 
   @override
@@ -5257,8 +5292,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wir passen uns noch an deine letzte Phase an, daher kann sich die Schätzung aktuell stärker bewegen.';
 
   @override
-  String adaptiveRecommendationCaloriesValue(int value) {
-    return '$value kcal';
+  String adaptiveRecommendationCaloriesValue(int value, Object unit) {
+    return '$value $unit';
   }
 
   @override
@@ -5332,7 +5367,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Profil-Prior + aktuelle Logs';
 
   @override
-  String get adaptiveRecommendationMaintenanceUnit => 'kcal/Tag';
+  String adaptiveRecommendationMaintenanceUnit(Object unit) {
+    return '$unit/Tag';
+  }
 
   @override
   String get adaptiveRecommendationMacroTargetsLabel => 'Empfohlene Ziele';
@@ -5346,14 +5383,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get adaptiveRecommendationTargetCaloriesLabel => 'Ziel-kcal';
+  String adaptiveRecommendationTargetCaloriesLabel(Object unit) {
+    return 'Ziel-$unit';
+  }
 
   @override
   String get adaptiveRecommendationDataQualityLabel => 'Datenqualität';
 
   @override
-  String adaptiveRecommendationTrajectoryCorrectionLine(String value) {
-    return 'Verlaufsanpassung: $value kcal/Tag';
+  String adaptiveRecommendationTrajectoryCorrectionLine(
+    String value,
+    Object unit,
+  ) {
+    return 'Verlaufsanpassung: $value $unit/Tag';
   }
 
   @override
@@ -6303,8 +6345,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String recommendationBannerText(String delta) {
-    return 'Neue Zielwerte verfügbar ($delta kcal).';
+  String recommendationBannerText(String delta, Object unit) {
+    return 'Neue Zielwerte verfügbar ($delta $unit).';
   }
 
   @override
@@ -7198,14 +7240,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mealDeleteAllTitle => 'Mahlzeit samt Einträgen löschen';
 
   @override
-  String mealDeleteAllBody(int count, int kcal) {
+  String mealDeleteAllBody(int count, int kcal, Object unit) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other:
-          'Foto, Gruppierung und alle $count Einträge verschwinden aus dem Tagebuch. $kcal kcal werden von deinem Tag abgezogen.',
+          'Foto, Gruppierung und alle $count Einträge verschwinden aus dem Tagebuch. $kcal $unit werden von deinem Tag abgezogen.',
       one:
-          'Foto, Gruppierung und der Eintrag verschwinden aus dem Tagebuch. $kcal kcal werden von deinem Tag abgezogen.',
+          'Foto, Gruppierung und der Eintrag verschwinden aus dem Tagebuch. $kcal $unit werden von deinem Tag abgezogen.',
     );
     return '$_temp0';
   }
@@ -8309,8 +8351,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get weeklyReviewCaloriesRecommended => 'Empfohlen';
 
   @override
-  String weeklyReviewCaloriesChange(String change) {
-    return '$change kcal pro Tag';
+  String weeklyReviewCaloriesChange(String change, Object unit) {
+    return '$change $unit pro Tag';
   }
 
   @override
@@ -8807,8 +8849,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String weeklyGoalReviewNotificationDetailedBody(
     String goalTitle,
     int calories,
+    Object unit,
   ) {
-    return '$goalTitle: Deine aktualisierte Empfehlung beträgt $calories kcal pro Tag. Öffne den Review für die vollständige Begründung.';
+    return '$goalTitle: Deine aktualisierte Empfehlung beträgt $calories $unit pro Tag. Öffne den Review für die vollständige Begründung.';
   }
 
   @override

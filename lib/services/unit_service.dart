@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'energy_unit.dart';
+
 enum UnitSystem { metric, imperial }
 
 enum UnitDimension { weight, height, liquid, distance }
@@ -8,6 +10,24 @@ enum UnitDimension { weight, height, liquid, distance }
 /// Centralizes the user's preferred unit system and conversions.
 class UnitService extends ChangeNotifier {
   static const String _unitSystemKey = 'unit_system';
+
+  static const energyUnitKey = 'energy_unit';
+
+  static EnergyUnit storedEnergyUnit(SharedPreferences prefs) =>
+      prefs.getString(energyUnitKey) == EnergyUnit.kJ.name
+      ? EnergyUnit.kJ
+      : EnergyUnit.kcal;
+
+  EnergyUnit _energyUnit = EnergyUnit.kcal;
+  EnergyUnit get energyUnit => _energyUnit;
+
+  Future<void> setEnergyUnit(EnergyUnit value) async {
+    if (_energyUnit == value) return;
+    _energyUnit = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(energyUnitKey, value.name);
+  }
 
   UnitSystem _unitSystem = UnitSystem.metric;
 
@@ -38,7 +58,9 @@ class UnitService extends ChangeNotifier {
       await prefs.setString(_unitSystemKey, loadedSystem.name);
     }
 
-    if (_unitSystem == loadedSystem) return;
+    final energy = storedEnergyUnit(prefs);
+    if (_unitSystem == loadedSystem && _energyUnit == energy) return;
+    _energyUnit = energy;
     _unitSystem = loadedSystem;
     notifyListeners();
   }

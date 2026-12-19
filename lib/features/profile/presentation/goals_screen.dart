@@ -1,3 +1,5 @@
+import '../../../util/energy_display.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -100,7 +102,8 @@ class _DailyTargetsScreenState extends State<DailyTargetsScreen> {
 
       if (!mounted) return;
       setState(() {
-        _caloriesController.text = (settings?.targetCalories ?? 2500)
+        _caloriesController.text = context.readEnergyUnit
+            .rounded(settings?.targetCalories ?? 2500)
             .toString();
         _proteinController.text = (settings?.targetProtein ?? 180).toString();
         _carbsController.text = (settings?.targetCarbs ?? 250).toString();
@@ -120,9 +123,10 @@ class _DailyTargetsScreenState extends State<DailyTargetsScreen> {
 
   Future<void> _saveSettings() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    final energy = context.readEnergyUnit;
     final prefs = await SharedPreferences.getInstance();
     await _repository.saveUserGoals(
-      calories: int.parse(_caloriesController.text),
+      calories: energy.parseWholeKcal(_caloriesController.text)!,
       protein: int.parse(_proteinController.text),
       carbs: int.parse(_carbsController.text),
       fat: int.parse(_fatController.text),
@@ -191,7 +195,10 @@ class _DailyTargetsScreenState extends State<DailyTargetsScreen> {
                       ],
                     ),
                     const SizedBox(height: DesignConstants.spacingM),
-                    _field(_caloriesController, l10n.calories),
+                    _field(
+                      _caloriesController,
+                      '${context.energyUnit.title(l10n)} (${context.energyUnit.symbol})',
+                    ),
                     _field(_proteinController, l10n.protein),
                     _field(_carbsController, l10n.carbs),
                     _field(_fatController, l10n.fat),
@@ -228,7 +235,11 @@ class _DailyTargetsScreenState extends State<DailyTargetsScreen> {
         controller: controller,
         decoration: InputDecoration(labelText: label),
         keyboardType: TextInputType.number,
-        validator: (value) => value == null || num.tryParse(value) == null
+        validator: (value) =>
+            value == null ||
+                (controller == _caloriesController
+                    ? context.readEnergyUnit.parseWholeKcal(value) == null
+                    : int.tryParse(value) == null)
             ? l10n.validatorPleaseEnterNumber
             : null,
       ),

@@ -1,5 +1,7 @@
 // lib/features/diary/presentation/widgets/meal_entry_card.dart
 
+import '../../../../util/energy_display.dart';
+
 import 'dart:io';
 
 import '../../data/meal_photo_store.dart';
@@ -247,7 +249,7 @@ class _MealEntryCardState extends State<MealEntryCard> {
                             SizedBox(
                               width: kDiaryEnergyColumnWidth,
                               child: Text(
-                                '$totalKcal kcal',
+                                context.energyUnit.format(totalKcal),
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
                                   fontFamily: 'Inter',
@@ -338,7 +340,9 @@ class _MealEntryCardState extends State<MealEntryCard> {
                                           ),
                                     amountLabel:
                                         '${tracked.entry.quantityInGrams} g',
-                                    energyLabel: '$itemKcal kcal',
+                                    energyLabel: context.energyUnit.format(
+                                      itemKcal,
+                                    ),
                                     isNested: true,
                                   ),
                                 );

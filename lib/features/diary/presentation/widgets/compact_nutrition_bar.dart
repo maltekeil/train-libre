@@ -1,5 +1,7 @@
 // lib/widgets/compact_nutrition_bar.dart
 
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models/daily_nutrition.dart';
@@ -21,10 +23,10 @@ class CompactNutritionBar extends StatelessWidget {
     return Column(
       children: [
         GlassProgressBar(
-          label: l10n.calories,
-          value: nutritionData.calories.toDouble(),
-          target: nutritionData.targetCalories.toDouble(),
-          unit: 'kcal',
+          label: context.energyUnit.title(l10n),
+          value: context.energyUnit.display(nutritionData.calories),
+          target: context.energyUnit.display(nutritionData.targetCalories),
+          unit: context.energyUnit.symbol,
           color: Colors.orange,
         ),
         const SizedBox(height: DesignConstants.spacingM),

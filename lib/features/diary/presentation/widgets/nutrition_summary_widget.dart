@@ -1,5 +1,7 @@
 // lib/widgets/nutrition_summary_widget.dart
 
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -83,10 +85,14 @@ class NutritionSummaryWidget extends StatelessWidget {
                   children: [
                     Expanded(
                       child: GlassProgressBar(
-                        label: l10n.calories,
-                        unit: 'kcal',
-                        value: nutritionData.calories.toDouble(),
-                        target: nutritionData.targetCalories.toDouble(),
+                        label: context.energyUnit.title(l10n),
+                        unit: context.energyUnit.symbol,
+                        value: context.energyUnit.display(
+                          nutritionData.calories,
+                        ),
+                        target: context.energyUnit.display(
+                          nutritionData.targetCalories,
+                        ),
                         color: Colors.orange,
                       ),
                     ),

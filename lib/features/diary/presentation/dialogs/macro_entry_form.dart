@@ -1,3 +1,5 @@
+import '../../../../util/energy_display.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:intl/intl.dart';
@@ -82,7 +84,7 @@ class MacroEntryFormState extends State<MacroEntryForm> {
   String _initialCoreText(MacroEntry? entry, String nutrient) {
     if (entry == null) return '';
     return _format(switch (nutrient) {
-      'calories' => entry.calories,
+      'calories' => context.readEnergyUnit.display(entry.calories),
       'protein' => entry.protein,
       'carbs' => entry.carbs,
       'fat' => entry.fat,
@@ -112,8 +114,20 @@ class MacroEntryFormState extends State<MacroEntryForm> {
     for (final nutrient in _coreNutrients)
       nutrient: nutrient == _autoDerivedNutrient
           ? null
-          : _parse(_coreControllers[nutrient]!),
+          : _readNutrient(nutrient),
   };
+
+  double? _readNutrient(String nutrient) {
+    final field = _coreControllers[nutrient]!;
+    final value = _parse(field);
+    if (nutrient != 'calories' || value == null) return value;
+    final original = widget.initialEntry;
+    if (original != null &&
+        field.text == _initialCoreText(original, nutrient)) {
+      return original.calories;
+    }
+    return context.readEnergyUnit.toKcal(value);
+  }
 
   MacroEntryCalculation? get calculation {
     final values = _coreValues;
@@ -233,7 +247,7 @@ class MacroEntryFormState extends State<MacroEntryForm> {
 
   String _nutrientLabel(AppLocalizations l10n, String nutrient) =>
       switch (nutrient) {
-        'calories' => l10n.calories,
+        'calories' => context.energyUnit.title(l10n),
         'protein' => l10n.protein,
         'carbs' => l10n.carbs,
         'fat' => l10n.fat,
@@ -268,7 +282,9 @@ class MacroEntryFormState extends State<MacroEntryForm> {
     final locale = Localizations.localeOf(context).toString();
     final calc = calculation;
     final values = <String, double?>{
-      'calories': calc?.calories,
+      'calories': calc == null
+          ? null
+          : context.energyUnit.display(calc.calories),
       'protein': calc?.protein,
       'carbs': calc?.carbs,
       'fat': calc?.fat,
@@ -292,7 +308,7 @@ class MacroEntryFormState extends State<MacroEntryForm> {
             nutrient == autoDerivedNutrient && _manualOverrideNutrient == null
             ? _calculatedPreviewController
             : _coreControllers[nutrient]!,
-        suffix: nutrient == 'calories' ? 'kcal' : 'g',
+        suffix: nutrient == 'calories' ? context.energyUnit.symbol : 'g',
         onChanged: (value) => setState(() {
           if (_manualOverrideNutrient == null &&
               nutrient == autoDerivedNutrient) {
