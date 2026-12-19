@@ -3,6 +3,7 @@ package com.rfivesix.trainlibre.widgets
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import com.rfivesix.trainlibre.BuildConfig
 import com.rfivesix.trainlibre.MainActivity
 
 /**
@@ -50,7 +51,7 @@ object WidgetDeepLinks {
  */
 fun deepLinkIntent(deepLink: String): Intent =
     Intent(Intent.ACTION_VIEW, Uri.parse(deepLink)).apply {
-        setPackage("com.rfivesix.trainlibre")
+        setPackage(BuildConfig.APPLICATION_ID)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     }
 

@@ -27,7 +27,7 @@ android {
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "com.rfivesix.trainlibre"
+        applicationId = "com.maltekeil.trainlibre"
         versionName = flutterVersionName
         versionCode = flutterVersionCode
 
@@ -55,7 +55,10 @@ android {
         getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            // CI signs on a separate runner, after the build and tests.
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         getByName("debug") { }
     }
@@ -68,7 +71,10 @@ android {
 
     // Only the widget configuration Activities are Compose; the app itself
     // stays Flutter.
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {

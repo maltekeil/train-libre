@@ -41,7 +41,7 @@
 
     <!-- Change here: added android:enableOnBackInvokedCallback="true". -->
     <application
-        android:label="Train Libre"
+        android:label="Train Libre MK"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:enableOnBackInvokedCallback="true">

@@ -21,6 +21,7 @@ permissions:
 
 jobs:
   refresh-catalog:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'rfivesix/train-libre'
     runs-on: ubuntu-latest
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true

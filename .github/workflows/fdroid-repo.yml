@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   update-fdroid-repo:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'rfivesix/train-libre'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

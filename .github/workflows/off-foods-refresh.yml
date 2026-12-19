@@ -28,6 +28,7 @@ permissions:
 
 jobs:
   refresh-off-country:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'rfivesix/train-libre'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
